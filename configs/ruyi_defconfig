@@ -1,0 +1,5 @@
+# ruyi stage1 defconfig (firmware-only GOP bring-up)
+# Mirrors sheng_defconfig shape; verify keys against UniXNU resolver
+# (`./unixnu status --json -D ../device`) on first CI run.
+CONFIG_BOARD_RUYI=y
+CONFIG_SOC_SM8650=y
