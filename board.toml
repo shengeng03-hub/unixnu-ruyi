@@ -1,0 +1,127 @@
+# Board description of the Xiaomi MIX Flip (ruyi, SM8650), UniXNU format 2.
+# Migrated 2026-12-23 from ArnoDorian123/UniXNU-ruyi format 1 board.toml
+# (last commit 2026-10-25), structure aligned with UniXNU-sheng format 2.
+# Stage 1 goal: UEFI GOP亮屏验证 via `fastboot boot` only; no partition writes.
+# Values with TODO need真机采集 (see docs/collect.md) or a decision.
+
+schema_version = 2
+
+[board]
+name = "ruyi"
+soc = "SM8650"
+description = "Xiaomi MIX Flip"
+kit = "ruyi"
+# SoC layer: loolooc/UniXNU-sm8650-common (see docs/soc-choice.md).
+# TODO: pin exact commit after first successful build.
+soc_source = "sm8650"
+# Stage 2 target; stage 1 only builds firmware + payload shell.
+os_profile = "ipados-27.0.1-24A446"
+
+[arch]
+# Match sheng default hybrid mode until ruyi is measured otherwise.
+page_size = 16384
+
+# Hardware facts (recon 2026-12-21, ~/workspace/ruyi-recon-root/ruyi-recon/):
+# - CPU: 2xA520@2.2656GHz + 3xA720高@3.1488 + 2xA720低@2.9568 + 1xX4@3.3024(boost)
+# - EPSS domains: 0x17d91000/0x17d92000/0x17d93000/0x17d94000
+# - 内屏 display0: qcom,mdss_dsi_n8_42_02_0b_prim_dsc_cmd
+# - 外屏 display1: qcom,mdss_dsi_n8_42_02_0a_sec_p11_dsc_cmd
+# - DSI ctrl0@ae94000 ctrl1@ae96000 phy0@ae95500 (fdt.dtb)
+# - 触摸: Goodix marseille (goodix_berlin@0, goodix_firmware_ruyi.bin);
+#   sheng is Novatek, touch driver NOT reusable. TODO: IC型号/总线真机确认。
+# - Wi-Fi: cnss_wlan_region in DT; TODO: 芯片型号真机确认 (ath12k适用性未知)。
+# - userdata=/dev/block/sda33, super=sda32, UFS多LUN sda-sdf, slot _a活动。
+
+# userdata geometry read from device by original author (512GB版):
+# start 20705280 sectors -> 2588160 @4KiB, length 516,245,401,600 bytes.
+# Stage 1 does not touch userdata; kept for stage 2+.
+[userdata]
+first_lba = 2588160
+last_lba = 128624634
+lba_bytes = 4096
+
+[kernel]
+defconfig = "ruyi_defconfig"
+# Stage 1: minimal archives only (display stubs satisfy link contract).
+# NativeUfs/GPU/touch components are stage 3; do not add sheng components
+# blindly (Adreno 750 != 740, Goodix != Novatek).
+archives = [
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "build-ruyi-display-stubs.py",
+  "build-libpthread-kernel.py",
+]
+config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
+# TODO: verify patch series paths against loolooc sm8650-common layout.
+patch_series = ["arch:patches/xnu/series", "soc:patches/xnu/series", "os:patches/xnu/series"]
+
+[firmware]
+# uefi-ruyi must fork UniXNU/uefi-sheng (branch sheng); ruyi.dsc/ruyi.fdf live
+# inside Platforms/Xiaomi/shengPkg (Include fragments hardcode shengPkg paths).
+config = "ruyi"
+dsc = "Platforms/Xiaomi/shengPkg/ruyi.dsc"
+fd = "Build/ruyiPkg/{target}_CLANGPDB/FV/SILICIUM_UEFI.fd"
+preflight = []
+submodules = ["Binaries", "Common/Mu", "Common/Mu_OEM_Sample", "Silicium-ACPI", "Silicon/Silicium/OpensslPkg/Library/OpensslLib/openssl"]
+patches = ["Resources/MuPatches/Gic-Spurious.patch"]
+packages = [
+  "{uefi}",
+  "{uefi}/Platforms/Xiaomi",
+  "{tree}/package",
+  "{tree}/drivers/DarwinBoot",
+  "{edk2}",
+  "{uefi}/Common/Mu",
+  "{uefi}/Common/Mu_OEM_Sample",
+  "{uefi}/Silicon/Qualcomm",
+  "{uefi}/Silicon/Silicium",
+  "{uefi}/Silicium-ACPI",
+  "{uefi}/Silicium-ACPI/Platforms/Xiaomi",
+  "{uefi}/Silicium-ACPI/Silicon/Qualcomm",
+]
+
+[firmware.defines]
+ENABLE_SECUREBOOT = "1"
+DEVICE_MODEL = "ruyi"
+MEMORY_PROTECTION = "TRUE"
+SHIP_MODE = "FALSE"
+BUILDID_STRING = "ruyi-research"
+
+[payload]
+volume = "RUYIESP"
+size_mib = 192
+loader = "firmware"
+title = "Boot"
+# TODO: dram_size is giulia handoff window (256MiB), NOT real RAM.
+# Fill from真机 /proc/meminfo + /proc/iomem (docs/collect.md).
+dram_size = "0x10000000"
+panic_screen = false
+timeout = 3
+tools = true
+kernel_args = [
+  "-v",
+  "serial=3",
+  "debug=0x14e",
+  "armcpu-diagnostics=1",
+]
+
+[payload.adt]
+tool = "scripts/make-ruyi-adt.py"
+# TODO: chip_id/cpu_regs are placeholders from format 1; fill from
+# ipados-27.0.1-24A446 profile +真机采集 before stage 2.
+chip_id = "0"
+# TODO: 2GiB placeholder; sheng uses 0x130000000. Fill from RAM映射采集.
+owned_memory_size = "0x80000000"
+cpu_regs = "0"
+psci_method = "smc"
+
+# ABL splash buffer (作者实测): cont_splash_region reg 0xFC400000/45MiB.
+# SimpleFbDxe looks up "Display Reserved" by name; without it no GOP.
+# Do NOT re-inject splash_region node (FDT_ERR_EXISTS).
+[[bootimg.dtb_node]]
+path = "/reserved-memory/display_reserved"
+props = [
+  { name = "label", type = "s", value = "Display Reserved" },
+  { name = "reg", type = "x", value = ["0x0", "0xFC400000", "0x0", "0x2B00000"] },
+]
