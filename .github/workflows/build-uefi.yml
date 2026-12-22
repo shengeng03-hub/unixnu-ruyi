@@ -1,0 +1,97 @@
+name: Build ruyi UEFI (stage 1)
+
+# Firmware-only build for MIX Flip (ruyi) GOP bring-up.
+# Artifact: boot image for `fastboot boot` temporary boot ONLY. Never flash.
+# Flow follows unixnu.com/building: defconfig -> fetch -> status ->
+# build firmware -> bootimg. Firmware/package/bootimg run on Linux hosts;
+# kernel step (stage 2+) needs macOS/Xcode or Linux toolchain setup.
+#
+# NOTE: add via GitHub web UI (browser, user login); App token cannot
+# push .github/workflows/* (403).
+
+on:
+  workflow_dispatch:
+    inputs:
+      unixnu_ref:
+        description: "UniXNU core ref"
+        type: string
+        default: "main"
+      uefi_repo:
+        description: "uefi-ruyi repo (fork of UniXNU/uefi-sheng)"
+        type: string
+        default: "shengeng03-hub/uefi-ruyi"
+      uefi_ref:
+        description: "uefi-ruyi ref"
+        type: string
+        default: "sheng"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: device
+      - uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU
+          ref: ${{ inputs.unixnu_ref }}
+          path: UniXNU
+          submodules: recursive
+      - uses: actions/checkout@v4
+        with:
+          repository: loolooc/UniXNU-sm8650-common
+          path: UniXNU-sm8650-common
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.uefi_repo }}
+          ref: ${{ inputs.uefi_ref }}
+          path: uefi-ruyi
+          submodules: recursive
+
+      - name: Validate board.toml
+        run: |
+          python3 - <<'EOF'
+          import tomllib
+          d = tomllib.load(open('device/board.toml','rb'))
+          assert d['schema_version'] == 2
+          assert d['board']['name'] == 'ruyi'
+          print('board.toml ok:', d['board'])
+          EOF
+
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git curl zip unzip bc bison flex libssl-dev \
+            python3 clang lld llvm cmake ninja-build device-tree-compiler mtools
+
+      - name: Resolve profiles
+        working-directory: UniXNU
+        run: |
+          ./unixnu defconfig ruyi_defconfig -D ../device
+          ./unixnu fetch
+          ./unixnu status --json | tee ../status.json
+
+      - name: Build firmware
+        working-directory: UniXNU
+        run: ./unixnu build firmware -D ../device --uefi ../uefi-ruyi
+
+      - name: Pack boot image
+        working-directory: UniXNU
+        run: |
+          ./unixnu bootimg -D ../device
+          mkdir -p ../out
+          cp -v out/ruyi/*/boot/boot.img ../out/ruyi-uefi-boot.img || \
+            find out -name 'boot.img' -exec cp -v {} ../out/ruyi-uefi-boot.img \;
+          cp ../status.json ../out/ || true
+          sha256sum ../out/ruyi-uefi-boot.img | tee ../out/SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ruyi-uefi-stage1
+          path: out/
+          retention-days: 7
