@@ -65,7 +65,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git curl zip unzip bc bison flex libssl-dev \
-            python3 clang lld llvm cmake ninja-build device-tree-compiler mtools
+            python3 clang lld llvm cmake ninja-build device-tree-compiler mtools uuid-dev
 
       - name: Resolve profiles
         working-directory: UniXNU
