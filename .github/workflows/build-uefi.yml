@@ -95,7 +95,7 @@ jobs:
       - name: Pack boot image
         working-directory: UniXNU
         run: |
-          ./unixnu bootimg -D ../device
+          ./unixnu bootimg -D ../device --uefi ../uefi-ruyi
           mkdir -p ../out
           cp -v out/ruyi/*/boot/boot.img ../out/ruyi-uefi-boot.img || \
             find out -name 'boot.img' -exec cp -v {} ../out/ruyi-uefi-boot.img \;
