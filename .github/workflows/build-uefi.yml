@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
@@ -55,7 +55,7 @@ jobs:
 
       - name: Validate board.toml
         run: |
-          python3 - <<'EOF'
+          python3.12 - <<'EOF'
           import tomllib
           d = tomllib.load(open('device/board.toml','rb'))
           assert d['schema_version'] == 2
