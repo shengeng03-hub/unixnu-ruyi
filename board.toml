@@ -28,8 +28,23 @@ page_size = 16384
 # - 外屏 display1: qcom,mdss_dsi_n8_42_02_0a_sec_p11_dsc_cmd
 # - DSI ctrl0@ae94000 ctrl1@ae96000 phy0@ae95500 (fdt.dtb)
 # - 触摸: Goodix marseille (goodix_berlin@0, goodix_firmware_ruyi.bin);
-#   sheng is Novatek, touch driver NOT reusable. TODO: IC型号/总线真机确认。
-# - Wi-Fi: cnss_wlan_region in DT; TODO: 芯片型号真机确认 (ath12k适用性未知)。
+#   sheng is Novatek, touch driver NOT reusable. 2026-12-23采集: dmesg
+#   goodix_cap gf_irq刷屏确认Goodix在跑; i2c设备 10-003b/0068/0069,
+#   5-0040/41/42, 6-0028, 7-000e, 8-0010/0051; spi2.0/spi3.0/spi4.0。
+#   TODO: IC精确型号仍缺 (需dmesg开机段goodix probe行)。
+# - Wi-Fi: 2026-12-23采集确认 cnss PCIe设备 0000:01:00.0,
+#   BAR 0x60400000-0x605fffff (pcie@1c00000窗口0x60300000-0x63ffffff);
+#   固件 wlan/wlanmdsp.otaupdate, 双WiFi开启。TODO: 芯片精确型号
+#   (需lspci -nn或/vendor/firmware/wlan固件名, ath12k适用性未知)。
+# - RAM (2026-12-23真机采集): 12GB版, MemTotal 11442704 kB。
+#   DDR基址0x80000000; System RAM首段0x816e1000-0x819fffff起多段,
+#   低段至0xffffffff, 高段0x880000000-0xaffffefff (含
+#   0x8c0000000-0xaffffefff大段), RAM段合计约11.19GiB。
+#   内核code 0xa8010000-0xa9bdffff, data 0xaa000000-0xaa29ffff。
+# - GIC (2026-12-23采集): GICD 0x17100000-0x1710ffff,
+#   GICR 0x17180000-0x1737ffff, arch timer 0x17421000。
+# - UFS 0x1d84000-0x1d86fff (phy 0x1d80000), EPSS四域
+#   0x17d91000/2000/3000/4000 与侦察一致。
 # - userdata=/dev/block/sda33, super=sda32, UFS多LUN sda-sdf, slot _a活动。
 
 # userdata geometry read from device by original author (512GB版):
@@ -93,8 +108,10 @@ volume = "RUYIESP"
 size_mib = 192
 loader = "firmware"
 title = "Boot"
-# TODO: dram_size is giulia handoff window (256MiB), NOT real RAM.
-# Fill from真机 /proc/meminfo + /proc/iomem (docs/collect.md).
+# dram_size is giulia handoff window (256MiB), NOT real RAM (sheng
+# uses 0x80000000). Real RAM: 12GB版, MemTotal 11442704 kB,
+# DDR基址0x80000000, RAM段见上方硬件事实 (2026-12-23真机采集)。
+# TODO: handoff窗口大小待stage2按giulia要求定, 暂留256MiB。
 dram_size = "0x10000000"
 panic_screen = false
 timeout = 3
@@ -111,7 +128,10 @@ tool = "scripts/make-ruyi-adt.py"
 # TODO: chip_id/cpu_regs are placeholders from format 1; fill from
 # ipados-27.0.1-24A446 profile +真机采集 before stage 2.
 chip_id = "0"
-# TODO: 2GiB placeholder; sheng uses 0x130000000. Fill from RAM映射采集.
+# TODO: 2GiB placeholder; sheng uses 0x130000000. RAM映射已采集
+# (2026-12-23: 12GB, RAM段合计约11.19GiB, 高段至0xaffffefff),
+# 但owned_memory语义需对照ipados profile/ADT工具定, 不凭RAM总量
+# 直接改; stage2前定值。
 owned_memory_size = "0x80000000"
 cpu_regs = "0"
 psci_method = "smc"
