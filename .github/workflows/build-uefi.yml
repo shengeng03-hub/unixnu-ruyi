@@ -70,7 +70,7 @@ jobs:
       # mu_rust_helpers (RustWinHiiLib/RustHiiLib) builds via cargo xtask and
       # needs a rustup-managed toolchain with rust-src (build-std for the
       # UEFI target; without it cargo cannot resolve r_efi). Mirrors
-      # UniXNU-sheng package.yml: rustup nightly, minimal profile + rust-src.
+      # UniXNU-sheng package.yml: rustup stable, minimal profile + rust-src.
       - name: Install Rust toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
@@ -78,11 +78,11 @@ jobs:
           export PATH="$HOME/.cargo/bin:$PATH"
           rustup toolchain install nightly --profile minimal --component rust-src
           rustup default nightly
-          rustup target add x86_64-unknown-uefi aarch64-unknown-uefi && rustc --version && cargo --version
+          rustup target add x86_64-unknown-uefi aarch64-unknown-uefi
+          rustc --version && cargo --version
 
       - name: Resolve profiles
         working-directory: UniXNU
-        
         run: |
           ./unixnu defconfig ruyi_defconfig -D ../device
           ./unixnu fetch
@@ -95,7 +95,12 @@ jobs:
       - name: Pack boot image
         working-directory: UniXNU
         run: |
-          ./unixnu bootimg -D ../device --uefi ../uefi-ruyi
+          # dtb: stock merged FDT from device recon (dtb/ruyi.dtb in device
+          # repo). board.toml [bootimg] dtb resolves under ctx.tree, not the
+          # device dir, so pass --dtb explicitly. Stage 1 has no payload;
+          # --ramdisk none = empty ramdisk, skips payload completeness check.
+          ./unixnu bootimg -D ../device --uefi ../uefi-ruyi \
+            --dtb ../device/dtb/ruyi.dtb --ramdisk none
           mkdir -p ../out
           cp -v out/ruyi/*/boot/boot.img ../out/ruyi-uefi-boot.img || \
             find out -name 'boot.img' -exec cp -v {} ../out/ruyi-uefi-boot.img \;
