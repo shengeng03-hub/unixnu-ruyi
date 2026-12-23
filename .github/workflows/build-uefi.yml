@@ -70,18 +70,19 @@ jobs:
       # mu_rust_helpers (RustWinHiiLib/RustHiiLib) builds via cargo xtask and
       # needs a rustup-managed toolchain with rust-src (build-std for the
       # UEFI target; without it cargo cannot resolve r_efi). Mirrors
-      # UniXNU-sheng package.yml: rustup stable, minimal profile + rust-src.
+      # UniXNU-sheng package.yml: rustup nightly, minimal profile + rust-src.
       - name: Install Rust toolchain
         run: |
           curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           export PATH="$HOME/.cargo/bin:$PATH"
-          rustup toolchain install stable --profile minimal --component rust-src
-          rustup default stable
-          rustc --version && cargo --version
+          rustup toolchain install nightly --profile minimal --component rust-src
+          rustup default nightly
+          rustup target add x86_64-unknown-uefi aarch64-unknown-uefi && rustc --version && cargo --version
 
       - name: Resolve profiles
         working-directory: UniXNU
+        
         run: |
           ./unixnu defconfig ruyi_defconfig -D ../device
           ./unixnu fetch
