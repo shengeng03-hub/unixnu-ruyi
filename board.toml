@@ -55,6 +55,20 @@ first_lba = 2588160
 last_lba = 128624634
 lba_bytes = 4096
 
+# Components drive tree assembly: fetch materializes included components
+# into out/.../tree/drivers/<name>. DarwinBoot (UniXNU main repo
+# drivers/DarwinBoot submodule, DarwinBootPkg) must be listed or the
+# firmware PACKAGES_PATH entry {tree}/drivers/DarwinBoot does not exist
+# (build #6 EDK2 error 000E). sheng lists it in [components].include.
+# Stage 1 minimal set only; GPU/UFS/touch components are stage 3.
+[components]
+include = [
+  "ArmDTPlatform",
+  "ArmCpu",
+  "XnuPrelink",
+  "DarwinBoot",
+]
+
 [kernel]
 defconfig = "ruyi_defconfig"
 # Stage 1: minimal archives only (display stubs satisfy link contract).
