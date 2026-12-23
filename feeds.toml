@@ -1,0 +1,10 @@
+[[source]]
+kind = "soc"
+name = "sm8650"
+git = "https://github.com/loolooc/UniXNU-sm8650-common.git"
+commit = "0ecf7ae0e65eae5f1771edf2c94d93b09b3cf0ef"
+
+
+
+
+
