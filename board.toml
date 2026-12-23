@@ -150,6 +150,13 @@ owned_memory_size = "0x80000000"
 cpu_regs = "0"
 psci_method = "smc"
 
+# bootimg dtb: stock merged FDT from device recon, committed as
+# dtb/ruyi.dtb (1,034,541 B, sha256 4ff41532...). Passed via workflow
+# --dtb ../device/dtb/ruyi.dtb; [bootimg] dtb would resolve under
+# ctx.tree (sheng compiles build/sheng/sheng.dtb there via preflight),
+# so it is intentionally not set here. Stage 1 ramdisk is empty
+# (--ramdisk none); payload ramdisk is stage 2+.
+#
 # ABL splash buffer (作者实测): cont_splash_region reg 0xFC400000/45MiB.
 # SimpleFbDxe looks up "Display Reserved" by name; without it no GOP.
 # Do NOT re-inject splash_region node (FDT_ERR_EXISTS).
