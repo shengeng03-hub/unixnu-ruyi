@@ -54,6 +54,14 @@ jobs:
           path: uefi-ruyi
           submodules: recursive
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Select Xcode
+        run: |
+          ls /Applications | grep -i xcode || true
+          sudo xcode-select -s /Applications/Xcode_26.2.app || sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort | tail -1)"
+          xcodebuild -version
       - name: Install deps
         run: |
           brew install dtc llvm lld cmake mtools ninja bison pkgconf rustup unifdef zstd openssl@3
@@ -75,11 +83,11 @@ jobs:
 
       - name: Build kernel
         working-directory: UniXNU
-        run: ./unixnu build kernel --os "${{ inputs.os }}"
+        run: ./unixnu build kernel -D ../device --os "${{ inputs.os }}"
 
       - name: Build payload
         working-directory: UniXNU
-        run: ./unixnu build payload --os "${{ inputs.os }}"
+        run: ./unixnu build payload -D ../device --os "${{ inputs.os }}"
 
       - name: Build firmware
         working-directory: UniXNU
@@ -99,4 +107,12 @@ jobs:
         with:
           name: ruyi-stage2-${{ inputs.os }}
           path: out/
+          retention-days: 7
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ruyi-stage2-logs-${{ inputs.os }}
+          path: UniXNU/out/ruyi/*/*/logs/*.log
+          if-no-files-found: ignore
           retention-days: 7
