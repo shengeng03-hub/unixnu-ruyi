@@ -1,0 +1,102 @@
+name: Build ruyi kernel+payload (stage 2)
+
+# Stage 2 B/C: XNU kernel + payload for MIX Flip (ruyi), embedded
+# uefi-chunks packaging (ABL swallows ramdisk, 真机确认 2026-12-24).
+# Artifact boot image is for `fastboot boot` temporary boot ONLY.
+# NOTE: add via GitHub web UI (browser, user login); App token cannot
+# push .github/workflows/* (403).
+
+on:
+  workflow_dispatch:
+    inputs:
+      os:
+        description: "OS profile"
+        type: choice
+        options: ["ipados-27", "macos-27"]
+        default: "ipados-27"
+      unixnu_ref:
+        description: "UniXNU core ref"
+        type: string
+        default: "main"
+      uefi_repo:
+        description: "uefi-ruyi repo"
+        type: string
+        default: "shengeng03-hub/uefi-ruyi"
+      uefi_ref:
+        description: "uefi-ruyi ref"
+        type: string
+        default: "sheng"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 360
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      UNIXNU_UNIQUE_CHIP_ID: "00000001"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: device
+      - uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU
+          ref: ${{ inputs.unixnu_ref }}
+          path: UniXNU
+          submodules: recursive
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ inputs.uefi_repo }}
+          ref: ${{ inputs.uefi_ref }}
+          path: uefi-ruyi
+          submodules: recursive
+
+      - name: Install deps
+        run: |
+          brew install dtc llvm lld cmake mtools ninja bison pkgconf rustup unifdef zstd openssl@3
+          rustup toolchain install nightly --profile minimal --component rust-src
+          rustup default nightly
+          rustup target add x86_64-unknown-uefi aarch64-unknown-uefi
+          xcodebuild -version; clang --version | head -1
+
+      - name: Resolve profiles
+        working-directory: UniXNU
+        env:
+          OS_INPUT: ${{ inputs.os }}
+        run: |
+          if [ "$OS_INPUT" = "macos-27" ]; then DEF=ruyi_macos_defconfig; else DEF=ruyi_ipados27_defconfig; fi
+          ./unixnu defconfig "$DEF" -D ../device --os "$OS_INPUT"
+          ./unixnu fetch --os "$OS_INPUT"
+          ./unixnu status --json --os "$OS_INPUT" | tee ../status.json
+          ./unixnu ipsw info --os "$OS_INPUT" || true
+
+      - name: Build kernel
+        working-directory: UniXNU
+        run: ./unixnu build kernel --os "${{ inputs.os }}"
+
+      - name: Build payload
+        working-directory: UniXNU
+        run: ./unixnu build payload --os "${{ inputs.os }}"
+
+      - name: Build firmware
+        working-directory: UniXNU
+        run: ./unixnu build firmware -D ../device --uefi ../uefi-ruyi --os "${{ inputs.os }}"
+
+      - name: Pack boot image (embedded payload)
+        working-directory: UniXNU
+        run: |
+          ./unixnu bootimg -D ../device --uefi ../uefi-ruyi \
+            --dtb ../device/dtb/ruyi.dtb --os "${{ inputs.os }}"
+          mkdir -p ../out
+          find out -name 'boot.img' -exec cp -v {} ../out/ruyi-boot-${{ inputs.os }}.img \;
+          cp ../status.json ../out/ || true
+          shasum -a 256 ../out/ruyi-boot-${{ inputs.os }}.img | tee ../out/SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ruyi-stage2-${{ inputs.os }}
+          path: out/
+          retention-days: 7
