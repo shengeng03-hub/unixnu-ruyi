@@ -97,8 +97,12 @@ archives = [
   # Prelink (emit_prelink.py --fileset-reference) needs
   # build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf;
   # sheng builds it as the last archive. Run #12 kernel linked fine but
-  # prelink died FileNotFoundError without this entry.
-  "build-fileset-release-reference.py --tree . --lto",
+  # prelink died FileNotFoundError without this entry. Run #13 then
+  # failed the reference link itself: upstream stub regex only covers
+  # native_/sheng_/boot_* undefined hooks, ruyi also leaves
+  # arm64_platform_*_hook + DART/SPTM/IOMMU force-exports undefined.
+  # Device wrapper patches the stub prefixes, then execs upstream.
+  "device:scripts/build-ruyi-fileset-reference.py --tree . --lto",
 ]
 config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
 # loolooc's own patches/xnu-12377/series starts with a UTF-8 BOM; the
