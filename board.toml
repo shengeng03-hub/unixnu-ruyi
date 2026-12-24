@@ -130,6 +130,12 @@ BUILDID_STRING = "ruyi-research"
 [payload]
 volume = "RUYIESP"
 size_mib = 192
+# Source-storage policy handoff (mirrors sheng): build #3 failed with
+# "NativeRamBlock requires the qualified original storage/AES prelink
+# closure" because RAM_BLOCK=y without SOURCE_STORAGE. Defconfigs now
+# enable SOURCE_STORAGE + TABLES=userdata; payload carries the signed
+# root-policies header produced by build-sheng-source-storage.py.
+root_policies = "{tree}/build/sheng-source-storage/root-policies.bin"
 loader = "firmware"
 title = "Boot"
 # dram_size = DarwinBoot handoff window, NOT total RAM; 2GiB matches
@@ -146,6 +152,7 @@ kernel_args = [
   "-no_slto_panic",
   "armcpu-diagnostics=1",
   "smp=1",
+  "native-source-storage=1",
   "native-ufs-root=1",
   "disable-watchdogd=1",
 ]
