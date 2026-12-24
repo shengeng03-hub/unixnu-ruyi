@@ -1,0 +1,8 @@
+# SoC patch paths for xnu-12377, one per line in application order.
+# Device-local copy of loolooc UniXNU-sm8650-common's series: upstream
+# file starts with a UTF-8 BOM, which the UniXNU series parser does not
+# strip, so its comment line is treated as a patch path and the kernel
+# build fails with "patch missing". Entries keep referencing the soc
+# feed so the patches themselves stay pinned by feeds.toml.
+soc:patches/xnu-12377/sm8650-platform-power.patch
+soc:patches/xnu-12377/native-smp-secondary.patch

@@ -91,8 +91,10 @@ archives = [
   "component:RamBlock",
 ]
 config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
-# loolooc sm8650-common ships patches/xnu-12377/series (verified in tree).
-patch_series = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series"]
+# loolooc's own patches/xnu-12377/series starts with a UTF-8 BOM; the
+# series parser does not strip it, so the comment line becomes a bogus
+# patch path. Use the device-local series (same entries, soc:-prefixed).
+patch_series = ["arch:patches/xnu/series", "device:patches/xnu-12377.series", "os:patches/xnu/series"]
 
 [firmware]
 # uefi-ruyi must fork UniXNU/uefi-sheng (branch sheng); ruyi.dsc/ruyi.fdf live
