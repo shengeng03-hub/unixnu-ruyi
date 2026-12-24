@@ -83,15 +83,19 @@ jobs:
 
       - name: Build kernel
         working-directory: UniXNU
-        run: ./unixnu build kernel -D ../device --os "${{ inputs.os }}"
+        run: |
+          mkdir -p ../logs
+          set -o pipefail; ./unixnu build kernel -D ../device --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-kernel.log
 
       - name: Build payload
         working-directory: UniXNU
-        run: ./unixnu build payload -D ../device --os "${{ inputs.os }}"
+        run: |
+          set -o pipefail; ./unixnu build payload -D ../device --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-payload.log
 
       - name: Build firmware
         working-directory: UniXNU
-        run: ./unixnu build firmware -D ../device --uefi ../uefi-ruyi --os "${{ inputs.os }}"
+        run: |
+          set -o pipefail; ./unixnu build firmware -D ../device --uefi ../uefi-ruyi --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-firmware.log
 
       - name: Pack boot image (embedded payload)
         working-directory: UniXNU
@@ -113,6 +117,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ruyi-stage2-logs-${{ inputs.os }}
-          path: UniXNU/out/ruyi/*/*/logs/*.log
+          path: |
+            UniXNU/out/ruyi/*/*/logs/*.log
+            logs/*.log
           if-no-files-found: ignore
           retention-days: 7
