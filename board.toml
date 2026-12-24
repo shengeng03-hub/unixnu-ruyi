@@ -62,29 +62,37 @@ lba_bytes = 4096
 # (build #6 EDK2 error 000E). sheng lists it in [components].include.
 # Stage 1 minimal set only; GPU/UFS/touch components are stage 3.
 [components]
+# Stage 2: + ShengUfs/RamBlock/VerifiedRoot for the root path (UFS host
+# 0x1d84000 matches sheng, 真机核实; SM8650 SMMU stream still to verify)
+# and GopFramebuffer for GOP scanout. GPU/touch still absent
+# (Adreno 750 != 740, Goodix != Novatek; houji/caihong stacks later).
 include = [
   "ArmDTPlatform",
   "ArmCpu",
   "XnuPrelink",
   "DarwinBoot",
+  "ShengUfs",
+  "VerifiedRoot",
+  "RamBlock",
+  "GopFramebuffer",
 ]
 
 [kernel]
-defconfig = "ruyi_defconfig"
-# Stage 1: minimal archives only (display stubs satisfy link contract).
-# NativeUfs/GPU/touch components are stage 3; do not add sheng components
-# blindly (Adreno 750 != 740, Goodix != Novatek).
+defconfig = "ruyi_ipados27_defconfig"
+# build-ruyi-display-stubs.py was a format-1 leftover that never existed;
+# format 2 needs no display stub script for the minimal kernel.
 archives = [
   "build-corecrypto-14.py",
   "build-corecrypto-14.py --namespace",
   "component:ArmDTPlatform",
   "component:ArmCpu",
-  "build-ruyi-display-stubs.py",
   "build-libpthread-kernel.py",
+  "component:ShengUfs",
+  "component:RamBlock",
 ]
 config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
-# TODO: verify patch series paths against loolooc sm8650-common layout.
-patch_series = ["arch:patches/xnu/series", "soc:patches/xnu/series", "os:patches/xnu/series"]
+# loolooc sm8650-common ships patches/xnu-12377/series (verified in tree).
+patch_series = ["arch:patches/xnu/series", "soc:patches/xnu-12377/series", "os:patches/xnu/series"]
 
 [firmware]
 # uefi-ruyi must fork UniXNU/uefi-sheng (branch sheng); ruyi.dsc/ruyi.fdf live
@@ -122,33 +130,72 @@ volume = "RUYIESP"
 size_mib = 192
 loader = "firmware"
 title = "Boot"
-# dram_size is giulia handoff window (256MiB), NOT real RAM (sheng
-# uses 0x80000000). Real RAM: 12GB版, MemTotal 11442704 kB,
-# DDR基址0x80000000, RAM段见上方硬件事实 (2026-12-23真机采集)。
-# TODO: handoff窗口大小待stage2按giulia要求定, 暂留256MiB。
-dram_size = "0x10000000"
-panic_screen = false
+# dram_size = DarwinBoot handoff window, NOT total RAM; 2GiB matches
+# sheng and the memory node in dts/ruyi.dts (real RAM 12GB, see above).
+dram_size = "0x80000000"
+panic_screen = true
 timeout = 3
 tools = true
 kernel_args = [
   "-v",
   "serial=3",
   "debug=0x14e",
+  "kt_fixed_zones=120",
+  "-no_slto_panic",
   "armcpu-diagnostics=1",
+  "smp=1",
+  "native-ufs-root=1",
+  "disable-watchdogd=1",
 ]
 
 [payload.adt]
-tool = "scripts/make-ruyi-adt.py"
-# TODO: chip_id/cpu_regs are placeholders from format 1; fill from
-# ipados-27.0.1-24A446 profile +真机采集 before stage 2.
-chip_id = "0"
-# TODO: 2GiB placeholder; sheng uses 0x130000000. RAM映射已采集
-# (2026-12-23: 12GB, RAM段合计约11.19GiB, 高段至0xaffffefff),
-# 但owned_memory语义需对照ipados profile/ADT工具定, 不凭RAM总量
-# 直接改; stage2前定值。
-owned_memory_size = "0x80000000"
-cpu_regs = "0"
-psci_method = "smc"
+# Format 2: common ADT generator + [device_tree]; the format-1
+# scripts/make-ruyi-adt.py tool key is gone (it never existed locally).
+# chip_id/owned values mirror sheng's iPadOS 27 profile identity
+# (8142) and bootstrap window; macOS override below uses 6050.
+chip_id = "8142"
+owned_memory_size = "0x130000000"
+packed_data_ramdisk = true
+persistent_data = true
+unique_chip_id = "required"
+
+# Board DTS for the common ADT generator (soc dtsi from feeds source).
+[device_tree]
+source = "device:dts/ruyi.dts"
+include_dirs = ["soc:dts"]
+
+[adt.product.string]
+product-soc-name = "Snapdragon 8 Gen 3"
+artwork-display-gamut = "sRGB"
+
+[adt.defaults.u32]
+sleep-disabled = 1
+# No Apple PMGR/SEP: virtual platform, same as sheng.
+vmm-present = 1
+kern.maxvnodes = 32768
+
+[adt.chosen.u32]
+kernel-ctrr-to-be-enabled = 0
+
+[package]
+unixnu = "../UniXNU"
+
+[package.defconfig]
+"macos-27.3-26C5035r" = "ruyi_macos_defconfig"
+"ipados-27.0.1-24A446" = "ruyi_ipados27_defconfig"
+
+# macOS 27.3: same minimal kernel, macos config fragment + T6050
+# identity and 6GiB bootstrap window (mirrors sheng override; ruyi
+# 12GB unit, high bank 0x880000000-0xaffffefff 真机采集).
+[os_overrides."macos-27.3-26C5035r".kernel]
+defconfig = "ruyi_macos_defconfig"
+config_fragments = ["arch:configs/common.config", "os:configs/macos.config"]
+
+[os_overrides."macos-27.3-26C5035r".payload.adt]
+chip_id = "6050"
+owned_memory_size = "0x180000000"
+owned_memory_excluded_ranges = 64
+loader_inputs = true
 
 # bootimg dtb: stock merged FDT from device recon, committed as
 # dtb/ruyi.dtb (1,034,541 B, sha256 4ff41532...). Passed via workflow
@@ -166,3 +213,12 @@ props = [
   { name = "label", type = "s", value = "Display Reserved" },
   { name = "reg", type = "x", value = ["0x0", "0xFC400000", "0x0", "0x2B00000"] },
 ]
+
+[bootimg.image]
+# 真机确认 (2026-12-24): ruyi ABL swallows the boot ramdisk like sheng
+# (probe2 ramdisk = built-in menu only; embedded = RUYI PROBE OK).
+# Payload must be embedded in the kernel segment as uefi-chunks.
+header_version = 4
+embed_ramdisk_in_kernel = true
+ramdisk_compression = "uefi-chunks"
+ramdisk_max_bytes = 199229440

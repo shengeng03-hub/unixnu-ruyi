@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: BSD-3-Clause
+// Xiaomi MIX Flip (ruyi, SM8650) board tree for UniXNU format 2.
+// Hardware values from真机采集 2026-12-23 (12GB/512GB unit):
+// DDR base 0x80000000, GICD 0x17100000, UFS 0x1d84000 / PHY 0x1d80000,
+// ABL splash framebuffer 0xFC400000/45MiB (原作者实测, stage1 已验证亮屏).
+/dts-v1/;
+/include/ "sm8650.dtsi"
+
+/ {
+    model = "Xiaomi MIX Flip";
+    compatible = "xiaomi,ruyi", "qcom,sm8650";
+
+    memory@80000000 {
+        device_type = "memory";
+        // Contiguous low window handed to DarwinBoot (dram_size 2GiB,
+        // same shape as sheng); full 12GB map lives in UEFI MemoryMapLib.
+        reg = <0 0x80000000 0 0x80000000>;
+    };
+
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        splash_region: framebuffer@fc400000 {
+            label = "Display Reserved";
+            reg = <0 0xfc400000 0 0x2b00000>;
+            no-map;
+        };
+    };
+};
+
+// A520 pair is the E cluster; A720 x5 + X4 are P (真机拓扑 2+5+1).
+&cpu0 { unixnu,cluster-type = "E"; };
+&cpu1 { unixnu,cluster-type = "E"; };
+&cpu2 { unixnu,cluster-type = "P"; };
+&cpu3 { unixnu,cluster-type = "P"; };
+&cpu4 { unixnu,cluster-type = "P"; };
+&cpu5 { unixnu,cluster-type = "P"; };
+&cpu6 { unixnu,cluster-type = "P"; };
+&cpu7 { unixnu,cluster-type = "P"; };
+// UFS host/PHY same addresses as sheng (0x1d84000/0x1d80000, 真机核实);
+// ShengUfs reuse candidate, SMMU stream still to verify on SM8650.
+&ufs { status = "okay"; };
+&ufsphy { status = "okay"; };
+// GPU (Adreno 750) stays disabled: no official component yet,
+// graphics stack to come from houji/caihong community ports.
