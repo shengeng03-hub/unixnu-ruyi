@@ -94,6 +94,11 @@ archives = [
   # provides inert definitions, linked via EXTRA_LD_ARCHIVES defconfig.
   "device:scripts/build-ruyi-stubs.py",
   "build-libpthread-kernel.py",
+  # Prelink (emit_prelink.py --fileset-reference) needs
+  # build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf;
+  # sheng builds it as the last archive. Run #12 kernel linked fine but
+  # prelink died FileNotFoundError without this entry.
+  "build-fileset-release-reference.py --tree . --lto",
 ]
 config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
 # loolooc's own patches/xnu-12377/series starts with a UTF-8 BOM; the
