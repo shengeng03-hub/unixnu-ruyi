@@ -87,6 +87,12 @@ archives = [
   "build-corecrypto-14.py --namespace",
   "component:ArmDTPlatform",
   "component:ArmCpu",
+  # ArmCpu weak_imports board hooks (ml_arm_sleep idle/sleep hooks,
+  # display/sleep state) that sheng provides via its board XNU patch +
+  # platform-power/legacy-display archives. Ruyi minimal set has none;
+  # run #11 link failed on the 7 unresolved symbols. Device stub archive
+  # provides inert definitions, linked via EXTRA_LD_ARCHIVES defconfig.
+  "device:scripts/build-ruyi-stubs.py",
   "build-libpthread-kernel.py",
 ]
 config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]

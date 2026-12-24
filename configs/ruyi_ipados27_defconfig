@@ -18,3 +18,5 @@ CONFIG_XNU_NATIVE_RAM_BLOCK=n
 # Stage2 fallback (run #4): source-storage needs signed policy headers
 # (scripts/policies/<profile>) ruyi does not have; RAM_BLOCK without it
 # fails bootstrap validation. Disabled to get kernel verbose/panic first.
+# Link the device stub archive for ArmCpu's weak board hooks (run #11).
+CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/ruyi-stubs/libRuyiStubs.a"
