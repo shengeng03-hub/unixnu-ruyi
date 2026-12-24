@@ -110,6 +110,19 @@ config_fragments = ["arch:configs/common.config", "os:configs/ipados.config"]
 # patch path. Use the device-local series (same entries, soc:-prefixed).
 patch_series = ["arch:patches/xnu/series", "device:patches/xnu-12377.series", "os:patches/xnu/series"]
 
+[kernel.prelink]
+# The profile's prelink regression policy is qualified against sheng's
+# kernel, which links the legacy-display stack (IOMobileFramebufferLegacy).
+# Ruyi's minimal set has no legacy-display archive, so prelink stubs the
+# references to it (run #15: AppleM2ScalerCSCDriver/apfs/IOAVFamily/
+# IOHDCPFamily/sandbox, 1 site each at original 0xfffffe000ad94128,
+# policy allows 0) and the policy's required IOMobileFramebufferLegacy
+# branch cannot exist either. Suspend the policy (empty string, same as
+# opd2515; vermeer removes it per-profile for the same reason) until the
+# legacy-display binding is imported; stub counts stay visible in
+# kernel/kernel.macho.json.
+regression_policy = ""
+
 [firmware]
 # uefi-ruyi must fork UniXNU/uefi-sheng (branch sheng); ruyi.dsc/ruyi.fdf live
 # inside Platforms/Xiaomi/shengPkg (Include fragments hardcode shengPkg paths).
