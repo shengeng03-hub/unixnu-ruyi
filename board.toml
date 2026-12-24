@@ -62,18 +62,19 @@ lba_bytes = 4096
 # (build #6 EDK2 error 000E). sheng lists it in [components].include.
 # Stage 1 minimal set only; GPU/UFS/touch components are stage 3.
 [components]
-# Stage 2: + ShengUfs/RamBlock/VerifiedRoot for the root path (UFS host
-# 0x1d84000 matches sheng, 真机核实; SM8650 SMMU stream still to verify)
-# and GopFramebuffer for GOP scanout. GPU/touch still absent
-# (Adreno 750 != 740, Goodix != Novatek; houji/caihong stacks later).
+# Stage 2 minimal: GopFramebuffer for GOP scanout only. Storage stack
+# (ShengUfs/VerifiedRoot/RamBlock) removed from include while disabled:
+# run #5 failed validation "archives needs component entries for:
+# RamBlock, ShengUfs, VirtioMmioBlock" because components were included
+# without archives entries (archives dropped in run #4 fallback, since
+# ShengUfs archive needs signed source-storage policies ruyi lacks).
+# Re-add all three + archives when ruyi policies exist. GPU/touch still
+# absent (Adreno 750 != 740, Goodix != Novatek; houji/caihong later).
 include = [
   "ArmDTPlatform",
   "ArmCpu",
   "XnuPrelink",
   "DarwinBoot",
-  "ShengUfs",
-  "VerifiedRoot",
-  "RamBlock",
   "GopFramebuffer",
 ]
 
