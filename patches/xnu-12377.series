@@ -10,3 +10,5 @@ soc:patches/xnu-12377/native-smp-secondary.patch
 ruyi-kernel-stack-shift.patch
 # Device patch: reserve entry-probe caves after _start (run #16 payload).
 ruyi-entry-probe-cave.patch
+# Device patch: start source-storage runtime after vfsinit (storage stage).
+ruyi-source-storage.patch

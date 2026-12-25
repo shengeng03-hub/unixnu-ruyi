@@ -76,6 +76,13 @@ include = [
   "XnuPrelink",
   "DarwinBoot",
   "GopFramebuffer",
+  # Storage stack (2026-12-25, diag2 panicked at Failed to mount root
+  # device): ShengUfs pulls VirtioMmioBlock + VerifiedRoot as
+  # dependencies; RamBlock is compiled into the source-storage archive
+  # unconditionally, so it must be selected too (vermeer precedent).
+  "ShengUfs",
+  "VerifiedRoot",
+  "RamBlock",
 ]
 
 [kernel]
@@ -94,6 +101,16 @@ archives = [
   # provides inert definitions, linked via EXTRA_LD_ARCHIVES defconfig.
   "device:scripts/build-ruyi-stubs.py",
   "build-libpthread-kernel.py",
+  # component:ShengUfs on arm64e routes to build-sheng-source-storage.py:
+  # deferred IOBlockStorageDevice adapter + SourceStorage runtime +
+  # NativeUfs + NativeRamBlock, authenticated against the signed policy
+  # headers in scripts/policies/<profile> (fetched in CI by
+  # scripts/fetch-storage-runtime.py before the kernel build; the same
+  # headers sheng ships, correct because the OS profile pins the same
+  # root images). RamBlock's standalone archive is not pulled at link
+  # time; the .late.o inside libShengSourceStorage.a defines the class.
+  "component:ShengUfs",
+  "component:RamBlock",
   # Prelink (emit_prelink.py --fileset-reference) needs
   # build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf;
   # sheng builds it as the last archive. Run #12 kernel linked fine but
@@ -182,6 +199,13 @@ dram_size = "0x80000000"
 # entry_probe_reset_delay, so payload passes --no-reset and the
 # kernel is not cut short if it actually runs further.
 panic_screen = true
+# VROOTB01 bundle of the OS/SystemOS signed policy headers, assembled by
+# build-sheng-source-storage.py. Setting this emits the
+# /chosen/memory-map/RootPolicies placeholder DarwinBoot fills; without
+# it the SourceStorage runtime panics rather than starting
+# unauthenticated storage. Hash tables stay in the userdata image
+# (CONFIG_XNU_SOURCE_STORAGE_TABLES="userdata").
+root_policies = "{tree}/build/sheng-source-storage/root-policies.bin"
 timeout = 3
 tools = true
 kernel_args = [
@@ -191,6 +215,14 @@ kernel_args = [
   "kt_fixed_zones=120",
   "-no_slto_panic",
   "armcpu-diagnostics=1",
+  # Start the source-storage runtime (native_source_storage_start via
+  # patches/ruyi-source-storage.patch) and select the UFS root path.
+  # Both required together with root_policies above. No root image is
+  # installed yet: expect a fail-loud SourceStorage panic naming the
+  # step (host bring-up / GPT layout / window preparation), which is
+  # the diagnostic this stage wants. userdata is only read.
+  "native-source-storage=1",
+  "native-ufs-root=1",
   "smp=1",
   "disable-watchdogd=1",
 ]
@@ -240,6 +272,41 @@ unixnu = "../UniXNU"
 [os_overrides."macos-27.3-26C5035r".kernel]
 defconfig = "ruyi_macos_defconfig"
 config_fragments = ["arch:configs/common.config", "os:configs/macos.config"]
+# Storage stack is iPadOS-only for now: macOS root policies (OS/SystemOS/
+# App windows) are not fetched yet, so keep the minimal archive set.
+archives = [
+  "build-corecrypto-14.py",
+  "build-corecrypto-14.py --namespace",
+  "component:ArmDTPlatform",
+  "component:ArmCpu",
+  "device:scripts/build-ruyi-stubs.py",
+  "build-libpthread-kernel.py",
+  "device:scripts/build-ruyi-fileset-reference.py --tree . --lto",
+]
+
+[os_overrides."macos-27.3-26C5035r".components]
+include = [
+  "ArmDTPlatform",
+  "ArmCpu",
+  "XnuPrelink",
+  "DarwinBoot",
+  "GopFramebuffer",
+]
+
+[os_overrides."macos-27.3-26C5035r".payload]
+kernel_args = [
+  "-v",
+  "serial=3",
+  "debug=0x14e",
+  "kt_fixed_zones=120",
+  "-no_slto_panic",
+  "armcpu-diagnostics=1",
+  "smp=1",
+  "disable-watchdogd=1",
+]
+
+[os_overrides."macos-27.3-26C5035r"]
+remove = ["payload.root_policies"]
 
 [os_overrides."macos-27.3-26C5035r".payload.adt]
 chip_id = "6050"

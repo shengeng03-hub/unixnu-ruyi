@@ -1,10 +1,10 @@
-# ruyi iPadOS 27.0.1 (24A446) kernel defconfig, stage 2 minimal.
+# ruyi iPadOS 27.0.1 (24A446) kernel defconfig, stage 2 + storage.
 # Shape mirrors sheng_ipados27_defconfig minus sheng-only pieces:
-# no source-storage archive (libShengSourceStorage), no Adreno740
-# legacy display (SM8650 GPU component does not exist yet).
+# no Adreno740 legacy display (SM8650 GPU component does not exist yet),
+# no owner Data/cache/union family (needs a Data seed; separate step).
 CONFIG_XNU_BUILD_ARCHIVES=y
 CONFIG_XNU_ARM64_16K_PAGES=y
-CONFIG_XNU_EXTRA_CFLAGS="-Os -Wno-reserved-identifier -Wno-pre-c11-compat -Wno-missing-designated-field-initializers -Wno-suggest-override -Wno-suggest-destructor-override -Wno-ms-bitfield-padding"
+CONFIG_XNU_EXTRA_CFLAGS="-Os -Wno-reserved-identifier -Wno-pre-c11-compat -Wno-missing-designated-field-initializers -Wno-suggest-override -Wno-ms-bitfield-padding"
 CONFIG_XNU_NATIVE_CS_HASH_CACHE=n
 CONFIG_XNU_CRYPTO_BOOTSTRAP="source"
 CONFIG_XNU_DT_PANIC_REGION=y
@@ -12,11 +12,26 @@ CONFIG_XNU_ARMVIRT_PLATFORM=n
 CONFIG_XNU_KERNEL_CHAINED_FIXUPS=y
 CONFIG_XNU_ARM_DT_PLATFORM=y
 CONFIG_XNU_ARMCPU=y
-CONFIG_XNU_NATIVE_UFS=n
-CONFIG_XNU_SOURCE_STORAGE=n
-CONFIG_XNU_NATIVE_RAM_BLOCK=n
-# Stage2 fallback (run #4): source-storage needs signed policy headers
-# (scripts/policies/<profile>) ruyi does not have; RAM_BLOCK without it
-# fails bootstrap validation. Disabled to get kernel verbose/panic first.
-# Link the device stub archive for ArmCpu's weak board hooks (run #11).
-CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/ruyi-stubs/libRuyiStubs.a"
+# Storage stack (2026-12-25): diag2 reached IOKit/bsd and panicked at
+# "Failed to mount root device" with no block device. Source storage
+# authenticates the OS/SystemOS root windows against signed policy
+# headers (scripts/policies/ipados-27.0.1-24A446, fetched in CI);
+# the boot image carries only the 544-byte headers, their hash tables
+# are userdata objects (OS.vroot/SystemOS.vroot).
+CONFIG_XNU_SOURCE_STORAGE=y
+CONFIG_XNU_SOURCE_STORAGE_TABLES="userdata"
+# Owner root audit+trust are part of the storage stage, not optional:
+# without them a mounted source root panics at
+# "rootvp not authenticated after mounting" (vermeer precedent).
+CONFIG_XNU_OWNER_ROOT_AUDIT=y
+CONFIG_XNU_OWNER_ROOT_TRUST=y
+# RAM disk carries the Data seed later; with source storage it is part
+# of the source-storage archive, which also starts it.
+CONFIG_XNU_NATIVE_RAM_BLOCK=y
+# CONFIG_XNU_NATIVE_UFS deliberately unset (sheng-27/vermeer): the flag
+# publishes NativeUfs personalities that IOKit matches before the
+# deferred class registration runs. The archive reaches the link via
+# EXTRA_LD_ARCHIVES force_load instead.
+# Link the device stub archive for ArmCpu's weak board hooks (run #11)
+# plus the source-storage archive (component:ShengUfs product).
+CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/ruyi-stubs/libRuyiStubs.a -Wl,-force_load,{tree}/build/sheng-source-storage/libShengSourceStorage.a"
