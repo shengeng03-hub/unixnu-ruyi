@@ -28,4 +28,10 @@ volatile unsigned int sheng_system_sleeping = 0;
 
 bool sheng_sched_has_active_gpu_render(void) { return false; }
 
+// Keep the entry-probe cave (patches/ruyi-entry-probe-cave.patch)
+// from being dead-stripped: patch-xnu-entry-probe.py needs the zero
+// padding after _start for its stage bars and panic screen.
+extern char ruyi_probe_cave;
+volatile void *ruyi_probe_cave_keep = &ruyi_probe_cave;
+
 }  // extern "C"

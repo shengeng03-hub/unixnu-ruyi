@@ -1,0 +1,32 @@
+Reserve the UniXNU entry-probe caves after the kernel entry.
+
+patch-xnu-entry-probe.py writes its stage bars (entry+0x78, three
+0x60 caves) and the panic screen (up to entry+0xb68) into the zero
+padding after _start, and refuses a kernel whose padding is not
+empty. Sheng's kernel layout leaves that page empty; ruyi's
+minimal-archive layout does not (run #16 payload: "Padding at
+0xfffffff00aea6508 is not empty"), which forced panic_screen=false
+and left the first real boot (2026-12-25) with no early diagnostics:
+DarwinBoot hand-off, ~2 min stall, black screen, no verbose.
+
+Emit the cave explicitly as a named, referenced .space right after
+the entry branch so the linker keeps entry+0x4..entry+0xb68 zero.
+The following .align 12 for LowExceptionVectorBase is unaffected
+(it still lands on the next 4 KiB boundary). ruyi-stubs.cpp holds a
+reference to _ruyi_probe_cave so dead-stripping cannot drop it.
+--- a/osfmk/arm64/start.s
++++ b/osfmk/arm64/start.s
+@@ -230,7 +230,13 @@
+ 	.globl EXT(_start)
+ LEXT(_start)
+ 	ARM64_PROLOG
+ 	b	EXT(start_first_cpu)
++	/* UniXNU entry-probe caves + panic screen (see device patch
++	 * ruyi-entry-probe-cave.patch): keep entry+0x4..entry+0xb68 zero
++	 * for patch-xnu-entry-probe.py. Referenced from ruyi-stubs.cpp. */
++	.globl _ruyi_probe_cave
++_ruyi_probe_cave:
++	.space 0xb64, 0
+ 
+ 
+ /*

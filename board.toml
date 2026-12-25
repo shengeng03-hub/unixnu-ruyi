@@ -168,15 +168,20 @@ title = "Boot"
 # sheng and the memory node in dts/ruyi.dts (real RAM 12GB, see above).
 dram_size = "0x80000000"
 # Run #16: kernel built, payload died in patch-xnu-entry-probe.py
-# "Padding at 0xfffffff00aea6508 is not empty". The probe writes stage
-# bars + panic screen into zero padding after the kernel entry (caves at
-# entry+0x78..); sheng's kernel layout leaves that page empty, ruyi's
-# minimal-archive layout puts code there, so the probe refuses. The
-# format-1 ruyi board also had panic_screen = false. Disabled for now
-# (verbose -v console still draws once video is up; early panic has no
-# screen) until the entry cave is reserved via a start.s patch, to be
-# sized from a built kernel.macho layout.
-panic_screen = false
+# "Padding at 0xfffffff00aea6508 is not empty" (sheng's layout leaves
+# the entry page empty, ruyi's minimal-archive layout does not), so
+# panic_screen was disabled for build #18. That image booted to the
+# DarwinBoot hand-off on 2026-12-25, stalled ~2 min with no verbose,
+# then went black -- no early diagnostics at all (the -v console
+# needs the legacy-display stack ruyi does not link yet, so silence
+# does not prove the kernel died early). Now that
+# patches/ruyi-entry-probe-cave.patch reserves the cave explicitly,
+# re-enable: stage 1 blue square = kernel entry reached (MMU off),
+# stage 2 magenta square = about to enable MMU, panic screen draws
+# the panic message instead of a black screen. No
+# entry_probe_reset_delay, so payload passes --no-reset and the
+# kernel is not cut short if it actually runs further.
+panic_screen = true
 timeout = 3
 tools = true
 kernel_args = [

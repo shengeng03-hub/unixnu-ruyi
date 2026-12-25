@@ -8,3 +8,5 @@ soc:patches/xnu-12377/sm8650-platform-power.patch
 soc:patches/xnu-12377/native-smp-secondary.patch
 # Device patch: publish _unixnu_kernel_stack_shift (run #14 prelink).
 ruyi-kernel-stack-shift.patch
+# Device patch: reserve entry-probe caves after _start (run #16 payload).
+ruyi-entry-probe-cave.patch
