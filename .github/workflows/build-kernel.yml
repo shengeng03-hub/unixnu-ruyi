@@ -97,7 +97,7 @@ jobs:
       - name: Build payload
         working-directory: UniXNU
         run: |
-          set -o pipefail; ./unixnu build payload -D ../device --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-payload.log
+          set -o pipefail; ./unixnu build payload -D ../device --uefi ../uefi-ruyi --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-payload.log
 
       - name: Build firmware
         working-directory: UniXNU
