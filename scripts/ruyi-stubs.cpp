@@ -672,4 +672,16 @@ __attribute__((weak)) bool ml_static_mfree_prepare(unsigned long long vaddr,
     return false;
 }
 
+// Build #32 (2026-12-26): final link passed, but prelink died with
+// "Chained fixup imports are not supported" -- an unresolved
+// weak_import left in the native kernel becomes a chained-fixup
+// import, which emit_prelink rejects. Scanning every weak_import in
+// the 13 source-storage units (incl. BootLatencyTrace.c) and their
+// package headers against this file, the only referenced symbol with
+// no definition anywhere is nw_wifi_stats (BootLog.c/BootDiagExport.c
+// address-check it: `if (&nw_wifi_stats)`), a 24-byte stats struct
+// provided by sheng's wifi stack. Inert zero definition, weak so a
+// real provider wins later.
+__attribute__((weak, aligned(16))) char nw_wifi_stats[64] = {};
+
 }  // extern "C"
