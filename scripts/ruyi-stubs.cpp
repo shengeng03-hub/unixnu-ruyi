@@ -50,4 +50,57 @@ volatile void *ruyi_devsw_isfree_keep[2] = {
 extern char ruyi_probe_cave;
 volatile void *ruyi_probe_cave_keep = &ruyi_probe_cave;
 
+// Build #27 (2026-12-25): ShengUfs/source-storage archive compiled,
+// but its diag units (BootDiagExport/BootLog/BootLatencyTrace/
+// BootUiTraceProbe/BootWatchdogPolicy) weak_import sheng board
+// diagnostics (panel/wifi/led/keyboard/fingerprint/DP/VT stats and
+// hooks) that ruyi has no providers for, and the arm64e kernel link
+// rejects unresolved weak imports. Inert definitions: stats read 0,
+// control calls report 0, hook pointers stay null (callers assign
+// their own). Replace when ruyi gains real board components.
+volatile unsigned int sheng_idle_sigp_cleared = 0;
+volatile unsigned int sheng_idle_sigp_refused = 0;
+volatile unsigned int sheng_idle_enter[8] = {};
+volatile unsigned int sheng_idle_disallowed[8] = {};
+volatile unsigned int sheng_kb_backlight_level = 0;
+volatile unsigned int sheng_led_mode = 0;
+volatile unsigned int sheng_pm_settings_mask = 0;
+volatile unsigned int sheng_power_mode = 0;
+volatile int sheng_power_policy_stats[4] = {};
+volatile unsigned int sheng_wifi_sleep_off_enabled = 0;
+volatile unsigned int sheng_wifi_sleep_stats[6] = {};
+volatile unsigned int vt_paravirt_stage = 0;
+volatile unsigned int vt_paravirt_opens = 0;
+volatile unsigned int vt_paravirt_messages = 0;
+volatile unsigned int vt_paravirt_refused = 0;
+volatile unsigned int vt_host_sessions = 0;
+volatile unsigned int vt_host_frames_in = 0;
+volatile unsigned int vt_host_frames_out = 0;
+volatile unsigned int vt_host_frames_dropped = 0;
+volatile unsigned int vt_host_errors = 0;
+volatile unsigned int vt_host_error_stage = 0;
+
+bool (*sheng_pmu_fixup)(void *) = nullptr;
+void (*sheng_user_fault_hook)(int, const long long *, unsigned int) = nullptr;
+void (*sheng_unnest_hook)(unsigned long long, unsigned long long) = nullptr;
+void (*sheng_user_exit_hook)(int, int, unsigned int, unsigned long long,
+                             const char *, const char *) = nullptr;
+unsigned long long sheng_sb_wait_tid = 0;
+void (*sheng_sb_wait_hook)(unsigned int, unsigned long long, unsigned int,
+                           int, unsigned int) = nullptr;
+
+unsigned long sheng_dp_format_report(char *, unsigned long) { return 0; }
+int sheng_fp_status_text(char *, unsigned long) { return 0; }
+void sheng_kb_backlight_apply(unsigned int) {}
+void sheng_led_refresh(void) {}
+int sheng_panel_power_control(int, int) { return 0; }
+int sheng_panel_power_stats(unsigned int *) { return 0; }
+void sheng_power_policy_set_mode(unsigned int, int) {}
+const void *sheng_touch_trace_freeze(unsigned int *total) {
+  if (total) *total = 0;
+  return nullptr;
+}
+void sheng_wait_display_ready(unsigned int) {}
+int sheng_wifi_aspm_control(int, int) { return 0; }
+
 }  // extern "C"
