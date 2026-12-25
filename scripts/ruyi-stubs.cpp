@@ -103,4 +103,50 @@ const void *sheng_touch_trace_freeze(unsigned int *total) {
 void sheng_wait_display_ready(unsigned int) {}
 int sheng_wifi_aspm_control(int, int) { return 0; }
 
+// Build #28 (2026-12-25): final link then surfaced BootDiagExport.o's
+// own weak_imports (legacy-display ring/snap, touch, wifi/usb diag,
+// cpufreq/display/dp control) -- same inert treatment. auth_ptr
+// references in the link log mark the function symbols; the rest are
+// stats variables (rings/snapshots sized generously, counts read 0).
+volatile unsigned int native_legacy_ring[64] = {};
+volatile unsigned int native_legacy_ring_cap = 0;
+volatile unsigned int native_legacy_ring_count = 0;
+volatile unsigned int native_legacy_snap[64] = {};
+volatile unsigned int native_legacy_snap_count = 0;
+volatile unsigned int native_legacy_vsync_count = 0;
+volatile unsigned int native_legacy_vsync_ring[64] = {};
+volatile unsigned int native_tftp_stats[8] = {};
+volatile unsigned int native_touch_detect = 0;
+volatile unsigned int native_touch_error = 0;
+volatile unsigned int native_touch_filter = 0;
+volatile unsigned int native_touch_frames = 0;
+volatile unsigned int native_touch_report_count = 0;
+volatile unsigned int native_touch_report_ring[64] = {};
+volatile unsigned int native_touch_snapshot[64] = {};
+volatile unsigned int native_touch_snapshot_request = 0;
+volatile unsigned int native_touch_snapshot_seq = 0;
+volatile unsigned int native_touch_stage_done = 0;
+volatile unsigned int native_touch_wake_diag = 0;
+volatile unsigned int native_wifi_aspm = 0;
+volatile unsigned int sheng_charge_limit_pct = 0;
+
+int native_touch_pin_level(void) { return 0; }
+unsigned long nw_awdl_diag_rxcfg(char *, unsigned long) { return 0; }
+unsigned long nw_wifi_diag_summary(char *, unsigned long) { return 0; }
+unsigned long qcom_dwc3_format_diag(char *, unsigned long) { return 0; }
+int sheng_battery_charge_limit_refresh(void) { return 0; }
+int sheng_cpufreq_bright_save_control(int) { return 0; }
+unsigned long sheng_cpufreq_lut_snapshot_copy(char *, unsigned long) {
+  return 0;
+}
+int sheng_cpufreq_panel_off_park_control(int) { return 0; }
+unsigned long sheng_cpufreq_snapshot_text(char *, unsigned long) {
+  return 0;
+}
+int sheng_display_standby_control(int) { return 0; }
+unsigned long sheng_display_standby_diag_row(char *, unsigned long) {
+  return 0;
+}
+int sheng_dp_control(int) { return 0; }
+
 }  // extern "C"
