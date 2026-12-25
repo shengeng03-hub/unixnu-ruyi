@@ -85,11 +85,10 @@ jobs:
           ./unixnu status --json --os "$OS_INPUT" | tee ../status.json
           ./unixnu ipsw info --os "$OS_INPUT" || true
 
-      - name: Patch upstream clang flag
-        run: |
-          sed -i '' 's/-Wno-unnecessary-virtual-specifier//g' UniXNU/scripts/build-arm-driver.py || find .. -name build-arm-driver.py -exec sed -i '' 's/-Wno-unnecessary-virtual-specifier//g' {} +
       - name: Fetch storage runtime
         run: python3 device/scripts/fetch-storage-runtime.py --device device
+      - name: Patch upstream clang flag
+        run: grep -rl --include='*.py' -- '-Wno-unnecessary-virtual-specifier' UniXNU device | xargs sed -i '' 's/-Wno-unnecessary-virtual-specifier//g' || true
       - name: Build kernel
         working-directory: UniXNU
         run: |
