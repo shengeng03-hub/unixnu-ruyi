@@ -167,7 +167,16 @@ title = "Boot"
 # dram_size = DarwinBoot handoff window, NOT total RAM; 2GiB matches
 # sheng and the memory node in dts/ruyi.dts (real RAM 12GB, see above).
 dram_size = "0x80000000"
-panic_screen = true
+# Run #16: kernel built, payload died in patch-xnu-entry-probe.py
+# "Padding at 0xfffffff00aea6508 is not empty". The probe writes stage
+# bars + panic screen into zero padding after the kernel entry (caves at
+# entry+0x78..); sheng's kernel layout leaves that page empty, ruyi's
+# minimal-archive layout puts code there, so the probe refuses. The
+# format-1 ruyi board also had panic_screen = false. Disabled for now
+# (verbose -v console still draws once video is up; early panic has no
+# screen) until the entry cave is reserved via a start.s patch, to be
+# sized from a built kernel.macho layout.
+panic_screen = false
 timeout = 3
 tools = true
 kernel_args = [
