@@ -214,7 +214,10 @@ artwork-display-gamut = "sRGB"
 sleep-disabled = 1
 # No Apple PMGR/SEP: virtual platform, same as sheng.
 vmm-present = 1
-kern.maxvnodes = 32768
+# Quoted: unquoted dotted key would parse as a nested table
+# (kern = {maxvnodes = 32768}) and devicetree typed_properties
+# struct.pack('<I', dict) fails in payload (run #17). Sheng quotes it.
+"kern.maxvnodes" = 32768
 
 [adt.chosen.u32]
 kernel-ctrr-to-be-enabled = 0
