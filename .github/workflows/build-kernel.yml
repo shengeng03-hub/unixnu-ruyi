@@ -88,6 +88,8 @@ jobs:
       - name: Patch upstream clang flag
         run: |
           sed -i '' 's/-Wno-unnecessary-virtual-specifier//g' UniXNU/scripts/build-arm-driver.py || find .. -name build-arm-driver.py -exec sed -i '' 's/-Wno-unnecessary-virtual-specifier//g' {} +
+      - name: Fetch storage runtime
+        run: python3 device/scripts/fetch-storage-runtime.py --device device
       - name: Build kernel
         working-directory: UniXNU
         run: |
