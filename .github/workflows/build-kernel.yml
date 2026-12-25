@@ -118,8 +118,9 @@ jobs:
         if: always()
         run: |
           mkdir -p out
-          find UniXNU/out \( -name 'kernel.macho.json' -o -name 'kernel.macho.map.json' \) -exec cp -v {} out/ \; || true
-          cp logs/*.log out/ 2>/dev/null || cp ../logs/*.log out/ 2>/dev/null || true
+          find . -name 'kernel.macho*.json' -exec cp -v {} out/ \; || true
+          ls -la UniXNU/out/ruyi/*/kernel/ 2>/dev/null || true
+          cp logs/*.log out/ 2>/dev/null || true
           ls -la out/
       - uses: actions/upload-artifact@v4
         with:
