@@ -28,6 +28,22 @@ volatile unsigned int sheng_system_sleeping = 0;
 
 bool sheng_sched_has_active_gpu_render(void) { return false; }
 
+// Build #20/#23 hardware panic (2026-12-25): IOStorageFamily's
+// IOMediaBSDClient constructor calls bdevsw_isfree(-1) during
+// PE_init_iokit kext load and hits unixnu_fileset_unmapped, while
+// bdevsw_add/bdevsw_remove/cdevsw_add_with_bdev mapped fine. The
+// native kernel has bdevsw_isfree/cdevsw_isfree (near-identical
+// bodies in bsd/kern/conf.c), but nothing in ruyi's minimal archive
+// set references them, so the fileset matcher loses the name.
+// Force-keep references so both symbols stay in the native kernel's
+// export surface for prelink matching.
+int bdevsw_isfree(int index);
+int cdevsw_isfree(int index);
+volatile void *ruyi_devsw_isfree_keep[2] = {
+    reinterpret_cast<void *>(&bdevsw_isfree),
+    reinterpret_cast<void *>(&cdevsw_isfree),
+};
+
 // Keep the entry-probe cave (patches/ruyi-entry-probe-cave.patch)
 // from being dead-stripped: patch-xnu-entry-probe.py needs the zero
 // padding after _start for its stage bars and panic screen.
