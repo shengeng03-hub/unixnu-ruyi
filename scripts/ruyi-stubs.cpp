@@ -659,4 +659,17 @@ __attribute__((weak, aligned(16))) char vt_host_error_value[256] = {};
 __attribute__((weak, aligned(16))) char vt_host_trace[7232] = {};
 __attribute__((weak, aligned(16))) char vt_host_trace_count[256] = {};
 
+// Build #31: final link's last undefined symbol. NativeRamBlock
+// (libShengSourceStorage.a) calls ml_static_mfree_prepare; on sheng
+// the provider is LegacyDisplaySupport27.c in the legacy-display
+// archive, which ruyi's minimal set lacks. Same inert definition as
+// sheng's non-macOS stub: return false (prepare not done, caller
+// falls back). Weak so a real provider wins if legacy-display lands.
+__attribute__((weak)) bool ml_static_mfree_prepare(unsigned long long vaddr,
+                                                   unsigned long long size) {
+    (void)vaddr;
+    (void)size;
+    return false;
+}
+
 }  // extern "C"
