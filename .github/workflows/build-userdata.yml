@@ -1,0 +1,89 @@
+name: Build ruyi userdata image
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run_only:
+        description: "Only run build userdata --dry-run"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  userdata:
+    runs-on: macos-15
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: device
+      - uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU
+          ref: main
+          path: UniXNU
+          submodules: recursive
+
+      - name: Install deps
+        run: |
+          brew install dtc mtools zstd
+          # AEA decryption of iPadOS 27 images needs macOS aea (system)
+          # plus the ipsw tool; verify formula name on first run.
+          brew install blacktop/tap/ipsw || brew install ipsw || true
+          which aea ipsw || true
+          df -h .
+
+      - name: Resolve profiles
+        working-directory: UniXNU
+        run: |
+          ./unixnu defconfig ruyi_ipados27_defconfig -D ../device --os ipados-27
+          ./unixnu fetch --os ipados-27
+          ./unixnu status --json --os ipados-27 | tee ../status.json
+          ./unixnu ipsw info --os ipados-27
+
+      - name: Userdata dry-run
+        working-directory: UniXNU
+        run: |
+          set -o pipefail
+          ./unixnu build userdata --dry-run --os ipados-27 2>&1 | tee ../userdata-dry-run.log
+          df -h .
+          echo "--- out tree (raw window locations?) ---"
+          find out -maxdepth 6 \( -name '*.img' -o -name '*.dmg' -o -name '*OS*' -o -name 'userdata*' \) -exec ls -lh {} \; 2>/dev/null | head -50
+          du -sh out/* 2>/dev/null | head -20
+
+      # TODO first run: locate decrypted raw OS/SystemOS windows in
+      # out/ after a plain build (or ipsw fetch), generate tables:
+      #   python3 ../device/scripts/make-vroot-tables.py \
+      #     OS=<raw-os> SystemOS=<raw-systemos> --out ../vroot
+      # then rebuild with objects and verify userdata-root.json:
+      #   ./unixnu build userdata --os ipados-27 \
+      #     --object OS.vroot=../vroot/OS.vroot \
+      #     --object SystemOS.vroot=../vroot/SystemOS.vroot
+      # Expected image_bytes 15753805824, manifest version 2, 4 entries.
+      - name: Build userdata with vroot objects
+        if: ${{ !inputs.dry_run_only }}
+        working-directory: UniXNU
+        run: |
+          echo "TODO: wire table generation after first dry-run inspection"
+          exit 1
+
+      - name: Split artifact
+        if: ${{ !inputs.dry_run_only }}
+        run: |
+          mkdir -p out-pieces
+          img=$(find UniXNU/out -name userdata-root.img | head -1)
+          cp "$(dirname "$img")/userdata-root.json" out-pieces/
+          split -b 1900m "$img" out-pieces/userdata-root.img.part-
+          (cd out-pieces && shasum -a 256 * | tee SHA256SUMS)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ruyi-userdata-ipados-27
+          path: |
+            out-pieces/
+            userdata-dry-run.log
+            status.json
+          if-no-files-found: warn
+          retention-days: 3
