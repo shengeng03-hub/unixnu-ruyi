@@ -65,6 +65,41 @@ REQUIRED_PACKAGE = [
 ]
 
 
+# Dual-boot partition selection. ShengUfs RootLayout.h hardcodes the GPT
+# name "userdata"; ruyi dual-boot (user decision 2026-12-26) puts the
+# SHNGROOT image in a dedicated "unixnu" partition carved from userdata,
+# keeping Android intact. The component checkout lives in the UniXNU
+# tree (drivers/ShengUfs), which the device repo cannot commit into, so
+# patch it here exactly like the XnuPrelink fixture above. Prefer
+# "unixnu", fall back to "userdata": before the split the read-only
+# probe keeps its step-3 diagnostic, after the split the same image
+# boots from the new partition. Data store and log reserve windows are
+# partition-relative in NativeUfs.cpp, so they follow automatically.
+# Anchored on the exact upstream segment; fail loud if it drifts.
+ROOT_LAYOUT_OLD = '  static const char wanted[] = "userdata";\n  bool found = false;\n  for (uint32_t index = 0; index < count; index++) {\n    const uint8_t *entry = gScratch + index * 128;\n    if (!rootEntryUsed (entry)) continue;\n    uint64_t entryFirst = le64 (entry + 32), entryLast = le64 (entry + 40);\n    if (entryFirst < first || entryLast < entryFirst || entryLast > last) {\n      *why = "GPT partition bounds";\n      return false;\n    }\n    for (uint32_t prior = 0; prior < index; ++prior) {\n      const uint8_t *other = gScratch + prior * 128;\n      if (rootEntryUsed (other) && entryFirst <= le64 (other + 40) && le64 (other + 32) <= entryLast) {\n        *why = "GPT partition overlap";\n        return false;\n      }\n    }\n    bool match = true;\n    for (unsigned c = 0; c < sizeof (wanted); c++) {\n      if (entry[56 + 2 * c] != static_cast<uint8_t> (wanted[c]) || entry[57 + 2 * c] != 0) {\n        match = false;\n        break;\n      }\n    }\n    if (match) {\n      if (found) {\n        *why = "duplicate userdata partition";\n        return false;\n      }\n      layout->userdataFirst = le64 (entry + 32);\n      layout->userdataLast = le64 (entry + 40);\n      found = true;\n    }\n  }\n  if (!found || layout->userdataLast < layout->userdataFirst) {\n    *why = "no userdata partition";\n    return false;\n  }\n'
+ROOT_LAYOUT_NEW = '  // Ruyi dual-boot (2026-12-26): prefer a dedicated "unixnu" GPT\n  // partition when the split exists, fall back to "userdata" so the\n  // pre-split read-only probe keeps its step-3 diagnostic. Everything\n  // downstream (manifest, Data store window, log reserve) is relative\n  // to the chosen partition, so no other change is needed.\n  bool found = false, foundFallback = false;\n  uint64_t fallbackFirst = 0, fallbackLast = 0;\n  for (uint32_t index = 0; index < count; index++) {\n    const uint8_t *entry = gScratch + index * 128;\n    if (!rootEntryUsed (entry)) continue;\n    uint64_t entryFirst = le64 (entry + 32), entryLast = le64 (entry + 40);\n    if (entryFirst < first || entryLast < entryFirst || entryLast > last) {\n      *why = "GPT partition bounds";\n      return false;\n    }\n    for (uint32_t prior = 0; prior < index; ++prior) {\n      const uint8_t *other = gScratch + prior * 128;\n      if (rootEntryUsed (other) && entryFirst <= le64 (other + 40) && le64 (other + 32) <= entryLast) {\n        *why = "GPT partition overlap";\n        return false;\n      }\n    }\n    static const char wanted[] = "unixnu";\n    static const char fallback[] = "userdata";\n    bool match = true, matchFallback = true;\n    for (unsigned c = 0; c < sizeof (wanted); c++) {\n      if (entry[56 + 2 * c] != static_cast<uint8_t> (wanted[c]) || entry[57 + 2 * c] != 0) {\n        match = false;\n        break;\n      }\n    }\n    for (unsigned c = 0; c < sizeof (fallback); c++) {\n      if (entry[56 + 2 * c] != static_cast<uint8_t> (fallback[c]) || entry[57 + 2 * c] != 0) {\n        matchFallback = false;\n        break;\n      }\n    }\n    if (match) {\n      if (found) {\n        *why = "duplicate unixnu partition";\n        return false;\n      }\n      layout->userdataFirst = entryFirst;\n      layout->userdataLast = entryLast;\n      found = true;\n    }\n    if (matchFallback) {\n      if (foundFallback) {\n        *why = "duplicate userdata partition";\n        return false;\n      }\n      fallbackFirst = entryFirst;\n      fallbackLast = entryLast;\n      foundFallback = true;\n    }\n  }\n  if (!found && foundFallback) {\n    layout->userdataFirst = fallbackFirst;\n    layout->userdataLast = fallbackLast;\n    found = true;\n  }\n  if (!found || layout->userdataLast < layout->userdataFirst) {\n    *why = "no unixnu/userdata partition";\n    return false;\n  }\n'
+
+
+def patch_root_layout(device):
+    header = (device.parent / "UniXNU" / "drivers" / "ShengUfs"
+              / "RootLayout.h")
+    if not header.is_file():
+        raise SystemExit(
+            f"ShengUfs RootLayout.h not found: {header} "
+            "(expected UniXNU checkout with submodules next to device)")
+    text = header.read_text()
+    if ROOT_LAYOUT_NEW in text:
+        print("RootLayout.h dual-boot patch already applied")
+        return
+    if text.count(ROOT_LAYOUT_OLD) != 1:
+        raise SystemExit(
+            "RootLayout.h anchor not found exactly once; upstream "
+            "partition lookup drifted, re-derive the dual-boot patch")
+    header.write_text(text.replace(ROOT_LAYOUT_OLD, ROOT_LAYOUT_NEW))
+    print(f"patched {header}: prefer unixnu partition, "
+          "fall back to userdata")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device", type=Path, required=True,
@@ -144,6 +179,8 @@ def main():
             "(expected UniXNU checkout next to the device checkout)")
     shutil.copyfile(fixture, fixtures_dir / fixture.name)
     print(f"installed reviewed fixture {fixture.name} into {fixtures_dir}")
+
+    patch_root_layout(device)
 
     print("storage runtime + policies ready")
 
