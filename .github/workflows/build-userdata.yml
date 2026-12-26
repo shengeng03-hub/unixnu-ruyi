@@ -53,21 +53,49 @@ jobs:
           find out -maxdepth 6 \( -name '*.img' -o -name '*.dmg' -o -name '*OS*' -o -name 'userdata*' \) -exec ls -lh {} \; 2>/dev/null | head -50
           du -sh out/* 2>/dev/null | head -20
 
-      # TODO first run: locate decrypted raw OS/SystemOS windows in
-      # out/ after a plain build (or ipsw fetch), generate tables:
-      #   python3 ../device/scripts/make-vroot-tables.py \
-      #     OS=<raw-os> SystemOS=<raw-systemos> --out ../vroot
-      # then rebuild with objects and verify userdata-root.json:
-      #   ./unixnu build userdata --os ipados-27 \
-      #     --object OS.vroot=../vroot/OS.vroot \
-      #     --object SystemOS.vroot=../vroot/SystemOS.vroot
-      # Expected image_bytes 15753805824, manifest version 2, 4 entries.
-      - name: Build userdata with vroot objects
+      # Wired after dry-run #1 (2026-12-26): remote IPSW, only the
+      # two .aea members download via range requests (OS 7872 MiB +
+      # SystemOS 2240 MiB); --dry-run returns before --object parsing,
+      # so it never validates objects. Sequence: first-pass build
+      # without objects (extracts+decrypts into out/ipsw/<build>/,
+      # writes raw windows into the image), generate .vroot tables
+      # from that image's manifest windows, delete first image and
+      # the .aea archives (plain dmg + records suffice for cache
+      # reuse), rebuild with --object. Disk peak roughly aea 10 GiB
+      # + plain dmg ~10 GiB + image 14.7 GiB; df logged each step.
+      - name: Build userdata first pass (no objects)
         if: ${{ !inputs.dry_run_only }}
         working-directory: UniXNU
         run: |
-          echo "TODO: wire table generation after first dry-run inspection"
-          exit 1
+          set -o pipefail
+          ./unixnu build userdata --os ipados-27 2>&1 | tee ../userdata-build1.log
+          df -h .
+          find out -path '*userdata*' -exec ls -lh {} \; | head -20
+
+      - name: Generate vroot tables and rebuild with objects
+        if: ${{ !inputs.dry_run_only }}
+        working-directory: UniXNU
+        run: |
+          set -o pipefail
+          img=$(find out -name userdata-root.img | head -1)
+          python3 ../device/scripts/make-vroot-tables.py --from-image "$img" --out ../vroot 2>&1 | tee ../vroot.log
+          ls -lh ../vroot
+          rm -f "$img"
+          find out -name '*.dmg.aea' -delete
+          df -h .
+          ./unixnu build userdata --os ipados-27 \
+            --object OS.vroot=../vroot/OS.vroot \
+            --object SystemOS.vroot=../vroot/SystemOS.vroot 2>&1 | tee ../userdata-build2.log
+          img=$(find out -name userdata-root.img | head -1)
+          cat "$(dirname "$img")/userdata-root.json"
+          python3 - "$img" <<'EOF'
+          import json, pathlib, sys
+          report = json.loads(pathlib.Path(sys.argv[1]).with_name('userdata-root.json').read_text())
+          assert report['image_bytes'] == 15753805824, report['image_bytes']
+          assert len(report['windows']) == 2 and len(report['objects']) == 2, report
+          print('userdata image verified:', report['image_bytes'], report['image_sha256'])
+          EOF
+          df -h .
 
       - name: Split artifact
         if: ${{ !inputs.dry_run_only }}
@@ -84,6 +112,9 @@ jobs:
           path: |
             out-pieces/
             userdata-dry-run.log
+            userdata-build1.log
+            userdata-build2.log
+            vroot.log
             status.json
           if-no-files-found: warn
           retention-days: 3
