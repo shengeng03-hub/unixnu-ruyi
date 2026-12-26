@@ -1,0 +1,15 @@
+{
+  "inputs": {
+    "kernelcache_sha256": "38e6d9fa5f789b8228f4617ef4c6d2a3fd8ab564abdc9b62920f1db53fc1780a",
+    "entry": "com.apple.kernel"
+  },
+  "functions": [],
+  "data": [],
+  "sites": [
+    {
+      "site": "0xfffffe00083ae488",
+      "native_symbol": "_bdevsw_isfree",
+      "evidence": "IOStorageFamily IOMediaBSDClient constructor GOT slot. Caller BL at final VA 0xfffffff00a41cad8 (original 0xfffffe000a41cad8) calls through thunk 0xfffffff00a422064 loading this slot, with x0=-1, then bdevsw_add/cdevsw_add_with_bdev/bdevsw_remove loop (decoded from build #20/#23 kernel.macho, 2026-12-25). Diag2 (build #24, minimal archive set) mapped it to native bdevsw_isfree and booted to root mount; storage1 (build #36, source-storage archive added) regressed to unixnu_fileset_unmapped at the same caller (hardware panic 2026-12-26), because the matcher pairing is sensitive to native/reference composition and bdevsw_isfree/cdevsw_isfree are near-identical. Pin the site to the native symbol so archive-set changes cannot unmap it again."
+    }
+  ]
+}

@@ -26,6 +26,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 import tarfile
 import urllib.request
 
@@ -124,6 +125,26 @@ def main():
             raise SystemExit(f"{window}: policy pins do not match {checks}")
         print(f"{window}: policy header verified "
               f"({record['blocks_verified']} blocks, {pin['image_bytes']} bytes)")
+    # Install ruyi's reviewed XnuPrelink fixture. emit_prelink only loads
+    # fixtures from kits/XnuPrelink/fixtures/ in the UniXNU checkout, and
+    # the device repository cannot commit into that tree, so copy it here
+    # (CI runs this before the kernel build, with UniXNU as a sibling of
+    # the device checkout). The fixture pins IOStorageFamily's
+    # bdevsw_isfree GOT slot to the native symbol: diag2 mapped it, but
+    # adding the source-storage archive changed the matcher composition
+    # and storage1 regressed to unixnu_fileset_unmapped at the same
+    # caller (hardware panic 2026-12-26).
+    fixture = device / "ci" / "xnuprelink" / "fileset-24A446-ruyi-symbols.json"
+    fixtures_dir = device.parent / "UniXNU" / "kits" / "XnuPrelink" / "fixtures"
+    if not fixture.is_file():
+        raise SystemExit(f"reviewed fixture missing: {fixture}")
+    if not fixtures_dir.is_dir():
+        raise SystemExit(
+            f"XnuPrelink fixtures dir not found: {fixtures_dir} "
+            "(expected UniXNU checkout next to the device checkout)")
+    shutil.copyfile(fixture, fixtures_dir / fixture.name)
+    print(f"installed reviewed fixture {fixture.name} into {fixtures_dir}")
+
     print("storage runtime + policies ready")
 
 
