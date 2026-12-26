@@ -10,6 +10,906 @@
       "site": "0xfffffe00083ae488",
       "native_symbol": "_bdevsw_isfree",
       "evidence": "IOStorageFamily IOMediaBSDClient constructor GOT slot. Caller BL at final VA 0xfffffff00a41cad8 (original 0xfffffe000a41cad8) calls through thunk 0xfffffff00a422064 loading this slot, with x0=-1, then bdevsw_add/cdevsw_add_with_bdev/bdevsw_remove loop (decoded from build #20/#23 kernel.macho, 2026-12-25). Diag2 (build #24, minimal archive set) mapped it to native bdevsw_isfree and booted to root mount; storage1 (build #36, source-storage archive added) regressed to unixnu_fileset_unmapped at the same caller (hardware panic 2026-12-26), because the matcher pairing is sensitive to native/reference composition and bdevsw_isfree/cdevsw_isfree are near-identical. Pin the site to the native symbol so archive-set changes cannot unmap it again."
+    },
+    {
+      "site": "0xfffffe0008358000",
+      "native_symbol": "_IOCircularDataQueueCopyMemoryDescriptor",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358000 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _IOCircularDataQueueCopyMemoryDescriptor (diag2 target file offset 0x43dba0c, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358010",
+      "native_symbol": "_IOCircularDataQueueDestroy",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358010 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _IOCircularDataQueueDestroy (diag2 target file offset 0x43db958, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f871d8",
+      "native_symbol": "_OSTestAndClear",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f871d8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _OSTestAndClear (diag2 target file offset 0x42ea958, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f871e0",
+      "native_symbol": "_OSTestAndSet",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f871e0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _OSTestAndSet (diag2 target file offset 0x42ea8f4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85260",
+      "native_symbol": "__Z20IODTMatchNubWithKeysP15IORegistryEntryPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85260 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __Z20IODTMatchNubWithKeysP15IORegistryEntryPKc (diag2 target file offset 0x434f94c, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000827c560",
+      "native_symbol": "__ZN11OSSerialize12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00827c560 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN11OSSerialize12withCapacityEj (diag2 target file offset 0x43148b0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358128",
+      "native_symbol": "__ZN11OSSerialize12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358128 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN11OSSerialize12withCapacityEj (diag2 target file offset 0x43148b0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f058",
+      "native_symbol": "__ZN11OSSerialize12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f058 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN11OSSerialize12withCapacityEj (diag2 target file offset 0x43148b0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f852e0",
+      "native_symbol": "__ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f852e0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_ (diag2 target file offset 0x439a4c4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008122fd8",
+      "native_symbol": "__ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008122fd8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_ (diag2 target file offset 0x439a4c4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b0f0",
+      "native_symbol": "__ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b0f0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_ (diag2 target file offset 0x439a4c4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083ae300",
+      "native_symbol": "__ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083ae300 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12IODMACommand17withSpecificationEPFbPS_NS_9Segment64EPvjEhyNS_14MappingOptionsEyjP8IOMapperS2_ (diag2 target file offset 0x439a4c4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00080d1390",
+      "native_symbol": "__ZN12IODMACommandD2Ev",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0080d1390 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12IODMACommandD2Ev (diag2 target file offset 0x439a020, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da5b8",
+      "native_symbol": "__ZN12IODMACommandD2Ev",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da5b8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12IODMACommandD2Ev (diag2 target file offset 0x439a020, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b6180",
+      "native_symbol": "__ZN12IOUserClient27copyObjectForPortNameInTaskEP4taskjR11OSSharedPtrI8OSObjectE",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b6180 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12IOUserClient27copyObjectForPortNameInTaskEP4taskjR11OSSharedPtrI8OSObjectE (diag2 target file offset 0x43cd220, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00080e17e0",
+      "native_symbol": "__ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0080e17e0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj (diag2 target file offset 0x42f2cb4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152d40",
+      "native_symbol": "__ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152d40 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj (diag2 target file offset 0x42f2cb4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000827c588",
+      "native_symbol": "__ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00827c588 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj (diag2 target file offset 0x42f2cb4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008333448",
+      "native_symbol": "__ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008333448 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSStringjj (diag2 target file offset 0x42f2cb4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358188",
+      "native_symbol": "__ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSSymboljj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358188 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSSymboljj (diag2 target file offset 0x42f2bf0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b6198",
+      "native_symbol": "__ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSSymboljj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b6198 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary11withObjectsEPPK8OSObjectPPK8OSSymboljj (diag2 target file offset 0x42f2bf0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85320",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85320 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f87250",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f87250 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008123008",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008123008 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008135d68",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008135d68 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152d48",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152d48 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000827c590",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00827c590 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da5e0",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da5e0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000830a4a8",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00830a4a8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008316d60",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008316d60 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008333450",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008333450 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000833c210",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00833c210 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358190",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358190 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b118",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b118 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083906d0",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083906d0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083a8a48",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083a8a48 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083ae310",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083ae310 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b61a0",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b61a0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000848d0f8",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00848d0f8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f080",
+      "native_symbol": "__ZN12OSDictionary12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f080 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary12withCapacityEj (diag2 target file offset 0x42f2b54, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85328",
+      "native_symbol": "__ZN12OSDictionary14withDictionaryEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85328 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary14withDictionaryEPKS_j (diag2 target file offset 0x42f2d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da5f0",
+      "native_symbol": "__ZN12OSDictionary14withDictionaryEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da5f0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary14withDictionaryEPKS_j (diag2 target file offset 0x42f2d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083125a8",
+      "native_symbol": "__ZN12OSDictionary14withDictionaryEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083125a8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary14withDictionaryEPKS_j (diag2 target file offset 0x42f2d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083581a0",
+      "native_symbol": "__ZN12OSDictionary14withDictionaryEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083581a0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary14withDictionaryEPKS_j (diag2 target file offset 0x42f2d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b61b0",
+      "native_symbol": "__ZN12OSDictionary14withDictionaryEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b61b0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSDictionary14withDictionaryEPKS_j (diag2 target file offset 0x42f2d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da5f8",
+      "native_symbol": "__ZN12OSOrderedSet12withCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da5f8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSOrderedSet12withCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_ (diag2 target file offset 0x43125fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083ae318",
+      "native_symbol": "__ZN12OSOrderedSet12withCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083ae318 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSOrderedSet12withCapacityEjPFiPK15OSMetaClassBaseS2_PvES3_ (diag2 target file offset 0x43125fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008333460",
+      "native_symbol": "__ZN12OSSerializer9forTargetEPvPFbS0_S0_P11OSSerializeES0_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008333460 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSSerializer9forTargetEPvPFbS0_S0_P11OSSerializeES0_ (diag2 target file offset 0x4314d98, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083581b0",
+      "native_symbol": "__ZN12OSSerializer9forTargetEPvPFbS0_S0_P11OSSerializeES0_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083581b0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSSerializer9forTargetEPvPFbS0_S0_P11OSSerializeES0_ (diag2 target file offset 0x4314d98, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b120",
+      "native_symbol": "__ZN12OSSerializer9forTargetEPvPFbS0_S0_P11OSSerializeES0_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b120 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN12OSSerializer9forTargetEPvPFbS0_S0_P11OSSerializeES0_ (diag2 target file offset 0x4314d98, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85330",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85330 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000800ef00",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00800ef00 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00080d1398",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0080d1398 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008123010",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008123010 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152d50",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152d50 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000827c598",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00827c598 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da600",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da600 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000830a4b0",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00830a4b0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083125b0",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083125b0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008313be8",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008313be8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008333468",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008333468 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000833c218",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00833c218 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083581b8",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083581b8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b128",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b128 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083a8a50",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083a8a50 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b61c0",
+      "native_symbol": "__ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b61c0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandGate11commandGateEP8OSObjectPFiS1_PvS2_S2_S2_E (diag2 target file offset 0x4393d10, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85340",
+      "native_symbol": "__ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85340 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop (diag2 target file offset 0x4395074, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00080d13a0",
+      "native_symbol": "__ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0080d13a0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop (diag2 target file offset 0x4395074, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008123018",
+      "native_symbol": "__ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008123018 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop (diag2 target file offset 0x4395074, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008313bf0",
+      "native_symbol": "__ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008313bf0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop (diag2 target file offset 0x4395074, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b130",
+      "native_symbol": "__ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b130 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN13IOCommandPool12withWorkLoopEP10IOWorkLoop (diag2 target file offset 0x4395074, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85390",
+      "native_symbol": "__ZN14IOReportLegend4withEP7OSArray",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85390 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN14IOReportLegend4withEP7OSArray (diag2 target file offset 0x43f3b60, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152d78",
+      "native_symbol": "__ZN14IOReportLegend4withEP7OSArray",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152d78 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN14IOReportLegend4withEP7OSArray (diag2 target file offset 0x43f3b60, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083581f8",
+      "native_symbol": "__ZN14IOReportLegend4withEP7OSArray",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083581f8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN14IOReportLegend4withEP7OSArray (diag2 target file offset 0x43f3b60, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f098",
+      "native_symbol": "__ZN15IORegistryEntry16propertyHasValueEPKcPK8OSObject",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f098 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN15IORegistryEntry16propertyHasValueEPKcPK8OSObject (diag2 target file offset 0x43533f8, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f853d0",
+      "native_symbol": "__ZN15IOStateReporter4withEP9IOServicetiy",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f853d0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN15IOStateReporter4withEP9IOServicetiy (diag2 target file offset 0x43f13dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152dc0",
+      "native_symbol": "__ZN15IOStateReporter4withEP9IOServicetiy",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152dc0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN15IOStateReporter4withEP9IOServicetiy (diag2 target file offset 0x43f13dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da6a8",
+      "native_symbol": "__ZN16IODMAEventSource14dmaEventSourceEP8OSObjectP9IOServicePFvS1_PS_P12IODMACommandiyyES8_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da6a8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IODMAEventSource14dmaEventSourceEP8OSObjectP9IOServicePFvS1_PS_P12IODMACommandiyyES8_j (diag2 target file offset 0x4395cfc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f853f8",
+      "native_symbol": "__ZN16IOSimpleReporter14incrementValueEyx",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f853f8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter14incrementValueEyx (diag2 target file offset 0x43f0f34, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152df8",
+      "native_symbol": "__ZN16IOSimpleReporter14incrementValueEyx",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152df8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter14incrementValueEyx (diag2 target file offset 0x43f0f34, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000827c5c8",
+      "native_symbol": "__ZN16IOSimpleReporter14incrementValueEyx",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00827c5c8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter14incrementValueEyx (diag2 target file offset 0x43f0f34, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358238",
+      "native_symbol": "__ZN16IOSimpleReporter14incrementValueEyx",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358238 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter14incrementValueEyx (diag2 target file offset 0x43f0f34, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85400",
+      "native_symbol": "__ZN16IOSimpleReporter4withEP9IOServicety",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85400 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter4withEP9IOServicety (diag2 target file offset 0x43f0d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152e00",
+      "native_symbol": "__ZN16IOSimpleReporter4withEP9IOServicety",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152e00 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter4withEP9IOServicety (diag2 target file offset 0x43f0d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000827c5d0",
+      "native_symbol": "__ZN16IOSimpleReporter4withEP9IOServicety",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00827c5d0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter4withEP9IOServicety (diag2 target file offset 0x43f0d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000830a4c8",
+      "native_symbol": "__ZN16IOSimpleReporter4withEP9IOServicety",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00830a4c8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter4withEP9IOServicety (diag2 target file offset 0x43f0d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083334d8",
+      "native_symbol": "__ZN16IOSimpleReporter4withEP9IOServicety",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083334d8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter4withEP9IOServicety (diag2 target file offset 0x43f0d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358240",
+      "native_symbol": "__ZN16IOSimpleReporter4withEP9IOServicety",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358240 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN16IOSimpleReporter4withEP9IOServicety (diag2 target file offset 0x43f0d78, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85438",
+      "native_symbol": "__ZN17IOSharedDataQueue11withEntriesEjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85438 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN17IOSharedDataQueue11withEntriesEjj (diag2 target file offset 0x43db250, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083125c0",
+      "native_symbol": "__ZN17IOSharedDataQueue11withEntriesEjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083125c0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN17IOSharedDataQueue11withEntriesEjj (diag2 target file offset 0x43db250, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083334f0",
+      "native_symbol": "__ZN17IOSharedDataQueue11withEntriesEjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083334f0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN17IOSharedDataQueue11withEntriesEjj (diag2 target file offset 0x43db250, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000827c5e0",
+      "native_symbol": "__ZN17IOSharedDataQueue12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00827c5e0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN17IOSharedDataQueue12withCapacityEj (diag2 target file offset 0x43db1b4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b1a0",
+      "native_symbol": "__ZN17IOSharedDataQueue12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b1a0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN17IOSharedDataQueue12withCapacityEj (diag2 target file offset 0x43db1b4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083ae338",
+      "native_symbol": "__ZN18IOMemoryDescriptor11withOptionsEPvjjP4taskjP8IOMapper",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083ae338 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN18IOMemoryDescriptor11withOptionsEPvjjP4taskjP8IOMapper (diag2 target file offset 0x43a3ac0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008333520",
+      "native_symbol": "__ZN18IOMemoryDescriptor17withAddressRangesEP14IOVirtualRangejjP4task",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008333520 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN18IOMemoryDescriptor17withAddressRangesEP14IOVirtualRangejjP4task (diag2 target file offset 0x43a3950, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b6228",
+      "native_symbol": "__ZN18IOMemoryDescriptor17withAddressRangesEP14IOVirtualRangejjP4task",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b6228 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN18IOMemoryDescriptor17withAddressRangesEP14IOVirtualRangejjP4task (diag2 target file offset 0x43a3950, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f87290",
+      "native_symbol": "__ZN18IOMemoryDescriptor19withPhysicalAddressEyyj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f87290 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN18IOMemoryDescriptor19withPhysicalAddressEyyj (diag2 target file offset 0x43a3920, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008123080",
+      "native_symbol": "__ZN18IOMemoryDescriptor19withPhysicalAddressEyyj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008123080 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN18IOMemoryDescriptor19withPhysicalAddressEyyj (diag2 target file offset 0x43a3920, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152e38",
+      "native_symbol": "__ZN18IOMemoryDescriptor19withPhysicalAddressEyyj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152e38 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN18IOMemoryDescriptor19withPhysicalAddressEyyj (diag2 target file offset 0x43a3920, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008333530",
+      "native_symbol": "__ZN18IOMemoryDescriptor30withPersistentMemoryDescriptorEPS_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008333530 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN18IOMemoryDescriptor30withPersistentMemoryDescriptorEPS_ (diag2 target file offset 0x43a3ba8, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85470",
+      "native_symbol": "__ZN19IOHistogramReporter4withEP9IOServicetyPKcyiP24IOHistogramSegmentConfig",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85470 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN19IOHistogramReporter4withEP9IOServicetyPKcyiP24IOHistogramSegmentConfig (diag2 target file offset 0x43f2bf4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152e58",
+      "native_symbol": "__ZN19IOHistogramReporter4withEP9IOServicetyPKcyiP24IOHistogramSegmentConfig",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152e58 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN19IOHistogramReporter4withEP9IOServicetyPKcyiP24IOHistogramSegmentConfig (diag2 target file offset 0x43f2bf4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f854a0",
+      "native_symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f854a0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei (diag2 target file offset 0x4392a50, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00081230c0",
+      "native_symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0081230c0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei (diag2 target file offset 0x4392a50, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152e60",
+      "native_symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152e60 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei (diag2 target file offset 0x4392a50, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083335c8",
+      "native_symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083335c8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei (diag2 target file offset 0x4392a50, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083582a8",
+      "native_symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083582a8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei (diag2 target file offset 0x4392a50, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b288",
+      "native_symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b288 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei (diag2 target file offset 0x4392a50, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b6250",
+      "native_symbol": "__ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b6250 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN22IOInterruptEventSource20interruptEventSourceEP8OSObjectPFvS1_PS_iEP9IOServicei (diag2 target file offset 0x4392a50, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00080e17f8",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor12withCapacityEmjb",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0080e17f8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor12withCapacityEmjb (diag2 target file offset 0x43999fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da6f8",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor12withCapacityEmjb",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da6f8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor12withCapacityEmjb (diag2 target file offset 0x43999fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008313c28",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor12withCapacityEmjb",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008313c28 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor12withCapacityEmjb (diag2 target file offset 0x43999fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083582b8",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor12withCapacityEmjb",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083582b8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor12withCapacityEmjb (diag2 target file offset 0x43999fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083ae3b0",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor12withCapacityEmjb",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083ae3b0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor12withCapacityEmjb (diag2 target file offset 0x43999fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008479a98",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor12withCapacityEmjb",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008479a98 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor12withCapacityEmjb (diag2 target file offset 0x43999fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f100",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor12withCapacityEmjb",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f100 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor12withCapacityEmjb (diag2 target file offset 0x43999fc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00081230d0",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0081230d0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm (diag2 target file offset 0x43995c0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083ae3b8",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083ae3b8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm (diag2 target file offset 0x43995c0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b6268",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b6268 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmm (diag2 target file offset 0x43995c0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083335e8",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmmjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083335e8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptor17inTaskWithOptionsEP4taskjmmjj (diag2 target file offset 0x4399690, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083335f8",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptorD2Ev",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083335f8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptorD2Ev (diag2 target file offset 0x4398b4c, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083582d0",
+      "native_symbol": "__ZN24IOBufferMemoryDescriptorD2Ev",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083582d0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN24IOBufferMemoryDescriptorD2Ev (diag2 target file offset 0x4398b4c, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00081230d8",
+      "native_symbol": "__ZN28IOFilterInterruptEventSource26filterInterruptEventSourceEP8OSObjectPFvS1_P22IOInterruptEventSourceiEPFbS1_PS_EP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0081230d8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN28IOFilterInterruptEventSource26filterInterruptEventSourceEP8OSObjectPFvS1_P22IOInterruptEventSourceiEPFbS1_PS_EP9IOServicei (diag2 target file offset 0x43966cc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b2a8",
+      "native_symbol": "__ZN28IOFilterInterruptEventSource26filterInterruptEventSourceEP8OSObjectPFvS1_P22IOInterruptEventSourceiEPFbS1_PS_EP9IOServicei",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b2a8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN28IOFilterInterruptEventSource26filterInterruptEventSourceEP8OSObjectPFvS1_P22IOInterruptEventSourceiEPFbS1_PS_EP9IOServicei (diag2 target file offset 0x43966cc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da758",
+      "native_symbol": "__ZN5OSSet7withSetEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da758 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN5OSSet7withSetEPKS_j (diag2 target file offset 0x43157bc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083582f0",
+      "native_symbol": "__ZN5OSSet7withSetEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083582f0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN5OSSet7withSetEPKS_j (diag2 target file offset 0x43157bc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b6280",
+      "native_symbol": "__ZN5OSSet7withSetEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b6280 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN5OSSet7withSetEPKS_j (diag2 target file offset 0x43157bc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da760",
+      "native_symbol": "__ZN5OSSet9withArrayEPK7OSArrayj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da760 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN5OSSet9withArrayEPK7OSArrayj (diag2 target file offset 0x4315710, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da778",
+      "native_symbol": "__ZN6OSData12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da778 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN6OSData12withCapacityEj (diag2 target file offset 0x42f125c, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008316da0",
+      "native_symbol": "__ZN6OSData12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008316da0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN6OSData12withCapacityEj (diag2 target file offset 0x42f125c, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083582f8",
+      "native_symbol": "__ZN6OSData12withCapacityEj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083582f8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN6OSData12withCapacityEj (diag2 target file offset 0x42f125c, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b2b0",
+      "native_symbol": "__ZN6OSData8withDataEPKS_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b2b0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN6OSData8withDataEPKS_ (diag2 target file offset 0x42f1450, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f87298",
+      "native_symbol": "__ZN6OSData8withDataEPKS_jj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f87298 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN6OSData8withDataEPKS_jj (diag2 target file offset 0x42f14ec, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da780",
+      "native_symbol": "__ZN6OSData8withDataEPKS_jj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da780 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN6OSData8withDataEPKS_jj (diag2 target file offset 0x42f14ec, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f854f0",
+      "native_symbol": "__ZN7OSArray11withObjectsEPPK8OSObjectjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f854f0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN7OSArray11withObjectsEPPK8OSObjectjj (diag2 target file offset 0x42ee2c0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00080d13e8",
+      "native_symbol": "__ZN7OSArray11withObjectsEPPK8OSObjectjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0080d13e8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN7OSArray11withObjectsEPPK8OSObjectjj (diag2 target file offset 0x42ee2c0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358310",
+      "native_symbol": "__ZN7OSArray11withObjectsEPPK8OSObjectjj",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358310 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN7OSArray11withObjectsEPPK8OSObjectjj (diag2 target file offset 0x42ee2c0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da798",
+      "native_symbol": "__ZN7OSArray9withArrayEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da798 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN7OSArray9withArrayEPKS_j (diag2 target file offset 0x42ee374, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358328",
+      "native_symbol": "__ZN7OSArray9withArrayEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358328 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN7OSArray9withArrayEPKS_j (diag2 target file offset 0x42ee374, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b62a8",
+      "native_symbol": "__ZN7OSArray9withArrayEPKS_j",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b62a8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN7OSArray9withArrayEPKS_j (diag2 target file offset 0x42ee374, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008123108",
+      "native_symbol": "__ZN8OSNumber10withDoubleEd",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008123108 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSNumber10withDoubleEd (diag2 target file offset 0x4311cd8, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000827c620",
+      "native_symbol": "__ZN8OSString10withStringEPKS_",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00827c620 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSString10withStringEPKS_ (diag2 target file offset 0x4316c84, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008135de0",
+      "native_symbol": "__ZN8OSString17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008135de0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSString17withCStringNoCopyEPKc (diag2 target file offset 0x4316dbc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000848d170",
+      "native_symbol": "__ZN8OSString17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00848d170 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSString17withCStringNoCopyEPKc (diag2 target file offset 0x4316dbc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f148",
+      "native_symbol": "__ZN8OSString17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f148 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSString17withCStringNoCopyEPKc (diag2 target file offset 0x4316dbc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85540",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85540 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f872a8",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f872a8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000800ef18",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00800ef18 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00080d1408",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0080d1408 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008135df8",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008135df8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008152ec8",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008152ec8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da7e0",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da7e0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008313c38",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008313c38 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008316de0",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008316de0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008358390",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008358390 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f150",
+      "native_symbol": "__ZN8OSSymbol17withCStringNoCopyEPKc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f150 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN8OSSymbol17withCStringNoCopyEPKc (diag2 target file offset 0x43183dc, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0007f85560",
+      "native_symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff007f85560 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService12nameMatchingEPKcP12OSDictionary (diag2 target file offset 0x436cb24, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008123140",
+      "native_symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008123140 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService12nameMatchingEPKcP12OSDictionary (diag2 target file offset 0x436cb24, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008135e08",
+      "native_symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008135e08 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService12nameMatchingEPKcP12OSDictionary (diag2 target file offset 0x436cb24, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008333660",
+      "native_symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008333660 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService12nameMatchingEPKcP12OSDictionary (diag2 target file offset 0x436cb24, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000836b310",
+      "native_symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00836b310 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService12nameMatchingEPKcP12OSDictionary (diag2 target file offset 0x436cb24, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b62f0",
+      "native_symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b62f0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService12nameMatchingEPKcP12OSDictionary (diag2 target file offset 0x436cb24, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000848d188",
+      "native_symbol": "__ZN9IOService12nameMatchingEPKcP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00848d188 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService12nameMatchingEPKcP12OSDictionary (diag2 target file offset 0x436cb24, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f170",
+      "native_symbol": "__ZN9IOService18getResourceServiceEv",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f170 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService18getResourceServiceEv (diag2 target file offset 0x435ea98, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da818",
+      "native_symbol": "__ZN9IOService23registryEntryIDMatchingEyP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da818 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService23registryEntryIDMatchingEyP12OSDictionary (diag2 target file offset 0x436ce84, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083583d0",
+      "native_symbol": "__ZN9IOService23registryEntryIDMatchingEyP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083583d0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService23registryEntryIDMatchingEyP12OSDictionary (diag2 target file offset 0x436ce84, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008390710",
+      "native_symbol": "__ZN9IOService23registryEntryIDMatchingEyP12OSDictionary",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008390710 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZN9IOService23registryEntryIDMatchingEyP12OSDictionary (diag2 target file offset 0x436ce84, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008316e00",
+      "native_symbol": "__ZNK12IODMACommand21getIOMemoryDescriptorEv",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008316e00 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZNK12IODMACommand21getIOMemoryDescriptorEv (diag2 target file offset 0x439ae9c, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f1d8",
+      "native_symbol": "__ZNK15IORegistryEntry16propertyHasValueEPKcPK8OSObjectPK15IORegistryPlanej",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f1d8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __ZNK15IORegistryEntry16propertyHasValueEPKcPK8OSObjectPK15IORegistryPlanej (diag2 target file offset 0x43536ec, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849f210",
+      "native_symbol": "__get_commpage_priv_address",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849f210 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native __get_commpage_priv_address (diag2 target file offset 0x3eae138, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008333830",
+      "native_symbol": "_mach_vm_region",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008333830 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _mach_vm_region (diag2 target file offset 0x3e231d0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00083b63a0",
+      "native_symbol": "_mach_vm_region",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0083b63a0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _mach_vm_region (diag2 target file offset 0x3e231d0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00081361b0",
+      "native_symbol": "_memchr",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0081361b0 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _memchr (diag2 target file offset 0x3edcfc0, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00080e1a28",
+      "native_symbol": "_proc_isinitproc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0080e1a28 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _proc_isinitproc (diag2 target file offset 0x41973f4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008136260",
+      "native_symbol": "_proc_isinitproc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008136260 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _proc_isinitproc (diag2 target file offset 0x41973f4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000848d510",
+      "native_symbol": "_proc_isinitproc",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00848d510 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _proc_isinitproc (diag2 target file offset 0x41973f4, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000848d598",
+      "native_symbol": "_proc_set_syscall_filter_index",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00848d598 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _proc_set_syscall_filter_index (diag2 target file offset 0x419bff8, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe0008136388",
+      "native_symbol": "_vfs_context_create",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff008136388 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _vfs_context_create (diag2 target file offset 0x3f2cf84, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe00082da960",
+      "native_symbol": "_vfs_context_create",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff0082da960 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _vfs_context_create (diag2 target file offset 0x3f2cf84, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
+    },
+    {
+      "site": "0xfffffe000849fce8",
+      "native_symbol": "_vfs_context_create",
+      "evidence": "Storage2 (build #37) GOT slot 0xfffffff00849fce8 points to unixnu_fileset_unmapped; the same slot in diag2 (build #24, minimal archive set) was mapped by the matcher to native _vfs_context_create (diag2 target file offset 0x3f2cf84, identified via the native symbol table in LINKEDIT). Adding the source-storage archive set changed matcher pairing and unmapped 205 slots / 59 targets at once; 58 targets (180 slots) were mapped in diag2 and are pinned here so archive-set changes cannot unmap them again. Hardware: storage2 panicked 2026-12-26 at caller 0xfffffff0086c4e7c (AppleARMPlatform resolving newAppleARMFunction via OSSymbol::withCStringNoCopy), the first of this class reached."
     }
   ]
 }
