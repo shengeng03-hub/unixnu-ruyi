@@ -25,6 +25,7 @@ import argparse
 import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import shutil
 import tarfile
@@ -81,23 +82,50 @@ ROOT_LAYOUT_NEW = '  // Ruyi dual-boot (2026-12-26): prefer a dedicated "unixnu"
 
 
 def patch_root_layout(device):
-    header = (device.parent / "UniXNU" / "drivers" / "ShengUfs"
-              / "RootLayout.h")
-    if not header.is_file():
+    # ShengUfs is not a UniXNU submodule: components.toml declares it at
+    # drivers/ShengUfs, but ./unixnu fetch materialises it under the
+    # assembled build tree (out/<device>/tree/drivers/ShengUfs, a symlink
+    # to the fetched source), so UniXNU/drivers/ShengUfs/RootLayout.h
+    # does not exist in CI (build #39). Search the whole CI workspace
+    # (device's parent: device/, UniXNU/, uefi-ruyi/) following symlinks,
+    # and patch every RootLayout.h that carries the exact anchor.
+    root = device.parent
+    candidates = {}
+    visited = set()
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=True):
+        real = os.path.realpath(dirpath)
+        if real in visited:
+            dirnames[:] = []
+            continue
+        visited.add(real)
+        dirnames[:] = [name for name in dirnames if name != ".git"]
+        if "RootLayout.h" in filenames:
+            header = Path(dirpath) / "RootLayout.h"
+            candidates.setdefault(header.resolve(), header)
+    if not candidates:
         raise SystemExit(
-            f"ShengUfs RootLayout.h not found: {header} "
-            "(expected UniXNU checkout with submodules next to device)")
-    text = header.read_text()
-    if ROOT_LAYOUT_NEW in text:
-        print("RootLayout.h dual-boot patch already applied")
-        return
-    if text.count(ROOT_LAYOUT_OLD) != 1:
+            f"ShengUfs RootLayout.h not found anywhere under {root} "
+            "(expected ./unixnu fetch to have materialised ShengUfs "
+            "before this step)")
+    patched = 0
+    for header in sorted(candidates.values()):
+        text = header.read_text()
+        if ROOT_LAYOUT_NEW in text:
+            print(f"RootLayout.h dual-boot patch already applied: {header}")
+            patched += 1
+            continue
+        if text.count(ROOT_LAYOUT_OLD) != 1:
+            print(f"skipping {header}: anchor not found exactly once")
+            continue
+        header.write_text(text.replace(ROOT_LAYOUT_OLD, ROOT_LAYOUT_NEW))
+        print(f"patched {header}: prefer unixnu partition, "
+              "fall back to userdata")
+        patched += 1
+    if not patched:
         raise SystemExit(
-            "RootLayout.h anchor not found exactly once; upstream "
+            "RootLayout.h anchor not found exactly once in any of "
+            f"{sorted(str(h) for h in candidates.values())}; upstream "
             "partition lookup drifted, re-derive the dual-boot patch")
-    header.write_text(text.replace(ROOT_LAYOUT_OLD, ROOT_LAYOUT_NEW))
-    print(f"patched {header}: prefer unixnu partition, "
-          "fall back to userdata")
 
 
 def main():
