@@ -1,0 +1,54 @@
+# Exact workflow fix for .github/workflows/build-kernel.yml (browser edit;
+# the GitHub App token cannot push .github/workflows/*).
+#
+# Root cause (upstream UniXNU scripts/unixnu/cli.py cmd_build +
+# scripts/unixnu/runtime.py prepare):
+#   if 'payload' in steps or 'runtime' in steps:
+#       runtime.prepare(ctx, kernel_build='kernel' in steps)
+#   elif 'kernel' in steps and ctx.args.data_ramdisk:
+#       runtime.bind_seed(...)
+#   prepare(): if init and not kernel_build: raise
+#     '--init-data needs a kernel build to bind its new Data volume UUID'
+# So --init-data only takes effect in a single invocation containing
+# BOTH kernel and payload steps:
+#   #45 kernel-only --init-data  -> runtime.prepare never called, no seed
+#       generated, kernel compiled with zero Data UUID; payload-only
+#       without seed -> 'No preserved Data seed...' failure.
+#   #46 payload-only --init-data -> prepare(init=True, kernel_build=False)
+#       -> '--init-data needs a kernel build...' failure.
+# bind_seed() rewrites CONFIG_XNU_OWNER_DATA_VOLUME_UUID in .config from
+# the seed before compiling, which is why kernel must be in the same run.
+# With a cached seed present, --init-data reuses it (no regeneration);
+# only a cache miss creates a new seed / new Data identity.
+#
+# Changes:
+# 1. Cache init data: drop ${{ matrix.runner }} from key/restore-keys so
+#    macos-15 and macos-26 converge on ONE seed identity instead of each
+#    perpetuating its own (artifact could otherwise alternate identity).
+# 2. Delete the separate "Build kernel" step.
+# 3. Move "Bundle trust cache" before the combined step (unchanged).
+# 4. Replace "Build payload" with the combined step below.
+
+      - name: Cache init data
+        uses: actions/cache@v4
+        with:
+          path: |
+            UniXNU/out/**/runtime/data.dbr
+            UniXNU/out/**/runtime/inputs.json
+          key: ruyi-init-data-${{ inputs.os }}-${{ github.run_id }}
+          restore-keys: |
+            ruyi-init-data-${{ inputs.os }}-
+
+      - name: Bundle trust cache
+        working-directory: UniXNU
+        run: |
+          ./unixnu ipsw fetch StaticTrustCache 'Cryptex1,SystemTrustCache' --os "${{ inputs.os }}" | grep -v '^== ' > ../trust-paths.txt
+          cat ../trust-paths.txt
+          python3 scripts/bundle-ipsw-trust.py ../trustcache.bundle $(cat ../trust-paths.txt)
+          shasum -a 256 ../trustcache.bundle
+
+      - name: Build kernel+payload
+        working-directory: UniXNU
+        run: |
+          mkdir -p ../logs
+          set -o pipefail; ./unixnu build kernel payload -D ../device --init-data --uefi ../uefi-ruyi --trust-cache ../trustcache.bundle --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-kernel-payload.log

@@ -242,8 +242,14 @@ kernel_args = [
 # 1 GiB log reserve + guard), skip Setup, original trust caches only.
 # gpu_addon=false (no Adreno 750 addon yet) and apple_auth_compat=false
 # keep the builder from coupling GPU/AppSync/auth layers into this round.
-# CI must pass --init-data on the first kernel build and preserve the
-# generated seed across runs; a fresh seed resets Data identity.
+# CI must pass --init-data in ONE invocation that builds kernel AND
+# payload together (`build kernel payload --init-data`): upstream
+# runtime.prepare only runs for payload/runtime steps and rejects
+# --init-data without a kernel build in the same invocation, so
+# kernel-only --init-data is a no-op (seed never generated, UUID stays
+# zero) and payload-only --init-data errors out. Preserve the seed
+# across runs; a fresh seed resets Data identity. See
+# ci/init-data-workflow-fix.yml.draft for the exact workflow steps.
 [payload.runtime]
 tool = "scripts/build-boot-runtime.py"
 target = "ios27"
