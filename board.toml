@@ -83,6 +83,10 @@ include = [
   "ShengUfs",
   "VerifiedRoot",
   "RamBlock",
+  # AppleKeyStore service (storage8 launchd SIGABRT): launchd prints
+  # "failed to find AppleKeyStore service" before its first boot task
+  # without it (tb321fu precedent); os_abi covers ipados-27.0.1-24A446.
+  "AppleKeyStoreState",
 ]
 
 [kernel]
@@ -111,6 +115,7 @@ archives = [
   # time; the .late.o inside libShengSourceStorage.a defines the class.
   "component:ShengUfs",
   "component:RamBlock",
+  "component:AppleKeyStoreState",
   # Prelink (emit_prelink.py --fileset-reference) needs
   # build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf;
   # sheng builds it as the last archive. Run #12 kernel linked fine but
@@ -230,6 +235,9 @@ kernel_args = [
   # so a blind userspace stall leaves a readable record.
   "data-persist=2",
   "log=1",
+  # Capture process stacks into the log reserve on a userspace
+  # stall/abort (UniXNU log-capture guide, iOS 27 native source path).
+  "boot-ui-trace=1",
   "smp=1",
   "disable-watchdogd=1",
 ]

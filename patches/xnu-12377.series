@@ -12,3 +12,5 @@ ruyi-kernel-stack-shift.patch
 ruyi-entry-probe-cave.patch
 # Device patch: start source-storage runtime after vfsinit (storage stage).
 ruyi-source-storage.patch
+# Device patch: security.mac.lockdown_mode_state_public (storage8 launchd SIGABRT).
+ruyi-lockdown-mode-state-public.patch
