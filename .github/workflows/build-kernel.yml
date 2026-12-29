@@ -95,14 +95,9 @@ jobs:
           path: |
             UniXNU/out/**/runtime/data.dbr
             UniXNU/out/**/runtime/inputs.json
-          key: ruyi-init-data-${{ inputs.os }}-${{ matrix.runner }}-${{ github.run_id }}
+          key: ruyi-init-data-${{ inputs.os }}-${{ github.run_id }}
           restore-keys: |
-            ruyi-init-data-${{ inputs.os }}-${{ matrix.runner }}-
-      - name: Build kernel
-        working-directory: UniXNU
-        run: |
-          mkdir -p ../logs
-          set -o pipefail; ./unixnu build kernel -D ../device --os "${{ inputs.os }}" --init-data 2>&1 | tee ../logs/build-kernel.log
+            ruyi-init-data-${{ inputs.os }}-
 
       - name: Bundle trust cache
         working-directory: UniXNU
@@ -112,10 +107,11 @@ jobs:
           python3 scripts/bundle-ipsw-trust.py ../trustcache.bundle $(cat ../trust-paths.txt)
           shasum -a 256 ../trustcache.bundle
 
-      - name: Build payload
+      - name: Build kernel+payload
         working-directory: UniXNU
         run: |
-          set -o pipefail; ./unixnu build payload -D ../device --init-data --uefi ../uefi-ruyi --trust-cache ../trustcache.bundle --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-payload.log
+          mkdir -p ../logs
+          set -o pipefail; ./unixnu build kernel payload -D ../device --init-data --uefi ../uefi-ruyi --trust-cache ../trustcache.bundle --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-kernel-payload.log
 
       - name: Build firmware
         working-directory: UniXNU
