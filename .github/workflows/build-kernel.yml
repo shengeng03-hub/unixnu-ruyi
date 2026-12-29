@@ -89,11 +89,20 @@ jobs:
         run: python3 device/scripts/fetch-storage-runtime.py --device device
       - name: Patch upstream clang flag
         run: grep -rl --include='*.py' -- '-Wno-unnecessary-virtual-specifier' UniXNU device | xargs sed -i '' 's/-Wno-unnecessary-virtual-specifier//g' || true
+- name: Cache init data
+        uses: actions/cache@v4
+        with:
+          path: |
+            UniXNU/out/**/runtime/data.dbr
+            UniXNU/out/**/runtime/inputs.json
+          key: ruyi-init-data-${{ inputs.os }}-${{ matrix.runner }}-${{ github.run_id }}
+          restore-keys: |
+            ruyi-init-data-${{ inputs.os }}-${{ matrix.runner }}-
       - name: Build kernel
         working-directory: UniXNU
         run: |
           mkdir -p ../logs
-          set -o pipefail; ./unixnu build kernel -D ../device --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-kernel.log
+          set -o pipefail; ./unixnu build kernel -D ../device --os "${{ inputs.os }}" --init-data 2>&1 | tee ../logs/build-kernel.log
 
       - name: Bundle trust cache
         working-directory: UniXNU
