@@ -100,7 +100,7 @@ const void *sheng_touch_trace_freeze(unsigned int *total) {
   if (total) *total = 0;
   return nullptr;
 }
-void sheng_wait_display_ready(unsigned int) {}
+// sheng_wait_display_ready: defined by LegacyDisplayProbe (storage12).
 int sheng_wifi_aspm_control(int, int) { return 0; }
 
 // Build #28 (2026-12-25): final link then surfaced BootDiagExport.o's
@@ -703,4 +703,38 @@ __attribute__((weak, visibility("hidden"))) void sheng_bt_sleep_quiesce(...) {}
 __attribute__((weak, visibility("hidden"))) void sheng_backlight_policy_refresh(...) {}
 __attribute__((weak, visibility("hidden"))) void sheng_led_probe(...) {}
 
+// storage12: extern "C" probe stubs called by LegacyDisplayProbe.
+void sheng_dpu_probe(void) {}
+void sheng_fingerprint_probe(void) {}
+void sheng_dpu9_backend_probe(void) {}
+void sheng_display_standby_probe(void) {}
+void sheng_video_probe(void) {}
+void sheng_camera_probe(void) {}
+void sheng_keyboard_probe(void) {}
+void sheng_sleep_probe(void) {}
+void sheng_dp_probe(void) {}
+void *sheng_external_display_allocate(void) { return nullptr; }
+
 }  // extern "C"
+
+// --- storage12 legacy-display board probe stubs (C++ linkage) ---
+void native_hid_input_probe(void) {}
+void native_touch_probe(void) {}
+void sheng_cpufreq_probe(void) {}
+void sheng_thermal_probe(void) {}
+void sheng_thermal_level_probe(void) {}
+void sheng_board_clock_probe(void) {}
+void sheng_gpu_pool_probe(void) {}
+void sheng_gpu_power_probe(void) {}
+void sheng_wifi_probe(void) {}
+void sheng_bluetooth_probe(void) {}
+void sheng_usb_probe(void) {}
+void sheng_adsp_probe(void) {}
+void sheng_battery_probe(void) {}
+void sheng_audio_probe(void) {}
+void sheng_buttons_probe(void) {}
+void sheng_backlight_probe(void) {}
+
+extern "C" void ruyi_external_display_static_init_stub(void)
+    __asm__("__GLOBAL__sub_I_ShengExternalDisplay.cpp");
+extern "C" void ruyi_external_display_static_init_stub(void) {}

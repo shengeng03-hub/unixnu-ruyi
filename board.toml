@@ -116,6 +116,11 @@ archives = [
   "component:ShengUfs",
   "component:RamBlock",
   "component:AppleKeyStoreState",
+  # Legacy display (storage12): trimmed sheng builder, GOP CPU-present
+  # only (no GPU/DPU scanout, no HID/touch yet). Needs
+  # CONFIG_XNU_NATIVE_LEGACY_DISPLAY=y + offline-legacy-* args below;
+  # ABI fixture fetched by fetch-storage-runtime.py.
+  "build-ruyi-legacy-display-27.py",
   # Prelink (emit_prelink.py --fileset-reference) needs
   # build/xnu/fileset-reference/mach.release.bcm2837.unstripped.noctf;
   # sheng builds it as the last archive. Run #12 kernel linked fine but
@@ -234,17 +239,8 @@ kernel_args = [
   # storage BootLog writer into the 1 GiB end-of-partition log reserve
   # so a blind userspace stall leaves a readable record.
   "data-persist=2",
-  # One-shot Data store initialisation (storage11): the store window
-  # still holds pre-split FBE ciphertext, no SHNGDATA header, so
-  # NativeRamBlock's overlay open returns Kept without a reset and
-  # every write to the big Data disk returns NotReady (storage9/10
-  # logs: disk2 device is not ready, apfs_fsync cluster_push failed,
-  # securityd/homed respawn). Sheng passes data-reset=1 once via its
-  # Install-and-boot menu; ruyi has no install menu yet, so bake it
-  # in for this boot only. REMOVE after the first storage11 boot:
-  # with it present every boot re-initialises (erases) the Data
-  # overlay. data-reset=1 = erase + skip Hello (skip_setup below).
-  "data-reset=1",
+  # data-reset=1 was baked into storage11 only to initialise the Data
+  # overlay once; removed for storage12 so Data persists across boots.
   "log=1",
   # Capture process stacks into the log reserve on a userspace
   # stall/abort (UniXNU log-capture guide, iOS 27 native source path).
@@ -253,6 +249,20 @@ kernel_args = [
   # as a component in storage9 but its enabling args were not, and
   # lite=1 disables launchd jobs that only reach for network/iCloud/
   # photos (no radios/accounts yet) so they do not respawn all boot.
+  # Legacy display publication (storage12, sheng ipados27 set minus
+  # GPU/HID): load IOMobileGraphicsFamily, register the owned
+  # IOMobileFramebufferLegacy on the GOP framebuffer, CPU-present.
+  # unit-scale=2 for the 1224x2912 inner panel.
+  "offline-mobile-graphics-load=1",
+  "offline-mobile-graphics-client=1",
+  "offline-legacy-register=1",
+  "offline-legacy-gop=1",
+  "offline-legacy-unit-scale=2",
+  "offline-legacy-pm=1",
+  "offline-legacy-validate=1",
+  "offline-legacy-transfer=1",
+  "offline-legacy-cpu-present=1",
+  "offline-legacy-phase=4",
   "aks=1",
   "aks-sls=3",
   "lite=1",

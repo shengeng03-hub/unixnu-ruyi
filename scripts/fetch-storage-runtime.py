@@ -142,6 +142,10 @@ def main():
 
     prefixes = {
         "package/": device / "package",
+        # Legacy-display ABI fixture for build-ruyi-legacy-display-27.py
+        # (storage12); extracted to device/scripts/, copied into the
+        # assembled tree scripts/ by the builder like other scripts.
+        "scripts/legacy-display-24A446.json": device / "scripts",
         f"scripts/policies/{PROFILE}/": device / "scripts" / "policies" / PROFILE,
     }
     extracted = []
@@ -152,7 +156,7 @@ def main():
             for prefix, destination in prefixes.items():
                 if not relative.startswith(prefix) or not member.isfile():
                     continue
-                tail = relative[len(prefix):]
+                tail = relative[len(prefix):] or Path(prefix).name
                 if not tail or ".." in Path(tail).parts:
                     continue
                 target = destination / tail

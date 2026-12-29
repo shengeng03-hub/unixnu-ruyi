@@ -47,3 +47,8 @@ CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
 CONFIG_XNU_OWNER_DATA_MOUNT=y
 CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
 CONFIG_XNU_OWNER_CACHE_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
+
+# Legacy display (storage12): offline-component-load-probes calls
+# native_legacy_display_probe only under this config; the archive is
+# build-ruyi-legacy-display-27.py (libNativeLegacyDisplay.late.a).
+CONFIG_XNU_NATIVE_LEGACY_DISPLAY=y
