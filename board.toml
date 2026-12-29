@@ -234,6 +234,17 @@ kernel_args = [
   # storage BootLog writer into the 1 GiB end-of-partition log reserve
   # so a blind userspace stall leaves a readable record.
   "data-persist=2",
+  # One-shot Data store initialisation (storage11): the store window
+  # still holds pre-split FBE ciphertext, no SHNGDATA header, so
+  # NativeRamBlock's overlay open returns Kept without a reset and
+  # every write to the big Data disk returns NotReady (storage9/10
+  # logs: disk2 device is not ready, apfs_fsync cluster_push failed,
+  # securityd/homed respawn). Sheng passes data-reset=1 once via its
+  # Install-and-boot menu; ruyi has no install menu yet, so bake it
+  # in for this boot only. REMOVE after the first storage11 boot:
+  # with it present every boot re-initialises (erases) the Data
+  # overlay. data-reset=1 = erase + skip Hello (skip_setup below).
+  "data-reset=1",
   "log=1",
   # Capture process stacks into the log reserve on a userspace
   # stall/abort (UniXNU log-capture guide, iOS 27 native source path).
