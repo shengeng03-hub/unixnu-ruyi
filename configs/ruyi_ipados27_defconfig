@@ -35,3 +35,15 @@ CONFIG_XNU_NATIVE_RAM_BLOCK=y
 # Link the device stub archive for ArmCpu's weak board hooks (run #11)
 # plus the source-storage archive (component:ShengUfs product).
 CONFIG_XNU_EXTRA_LD_ARCHIVES="-Wl,-force_load,{tree}/build/ruyi-stubs/libRuyiStubs.a -Wl,-force_load,{tree}/build/sheng-source-storage/libShengSourceStorage.a"
+# Owner Data/cache family (2026-12-29 stage 7): without these the
+# offline-owner-systemos-mount code stays out, launchd gets no Data
+# volume and its mount phase cannot complete (storage6 black screen).
+# The Data UUID placeholder is rewritten by runtime.prepare from the
+# generated seed before the kernel compiles; exactly one line required.
+CONFIG_XNU_OWNER_CACHE_MOUNT=y
+CONFIG_XNU_OWNER_CACHE_STARTUP=y
+CONFIG_XNU_OWNER_BOOT_MANIFEST=y
+CONFIG_XNU_OWNER_UNION_SYSTEMOS=y
+CONFIG_XNU_OWNER_DATA_MOUNT=y
+CONFIG_XNU_OWNER_DATA_VOLUME_UUID="00000000-0000-0000-0000-000000000000"
+CONFIG_XNU_OWNER_CACHE_VOLUME_UUID="00000000-0000-0000-0000-000000000000"

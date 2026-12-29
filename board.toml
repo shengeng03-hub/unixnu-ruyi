@@ -223,9 +223,36 @@ kernel_args = [
   # the diagnostic this stage wants. userdata is only read.
   "native-source-storage=1",
   "native-ufs-root=1",
+  # Stage 7 (2026-12-29 storage6 black screen): Data seed/runtime below
+  # publishes the owner Data volume; data-persist=2 opens the persistent
+  # store in the unixnu partition for writes, log=1 starts the source-
+  # storage BootLog writer into the 1 GiB end-of-partition log reserve
+  # so a blind userspace stall leaves a readable record.
+  "data-persist=2",
+  "log=1",
   "smp=1",
   "disable-watchdogd=1",
 ]
+
+# Stage 7 runtime (2026-12-29): storage6 passed launchd exec and the
+# sandbox thread_tid slots, then black-screened with no panic text --
+# launchd had no Data volume (no seed, no owner-Data config) and no
+# legacy-display backend to present anything. Minimal runtime first:
+# Data seed (96 GiB for the 128 GiB unixnu partition: 14.67 GiB root +
+# 1 GiB log reserve + guard), skip Setup, original trust caches only.
+# gpu_addon=false (no Adreno 750 addon yet) and apple_auth_compat=false
+# keep the builder from coupling GPU/AppSync/auth layers into this round.
+# CI must pass --init-data on the first kernel build and preserve the
+# generated seed across runs; a fresh seed resets Data identity.
+[payload.runtime]
+tool = "scripts/build-boot-runtime.py"
+target = "ios27"
+build = "24A446"
+data_gib = 96
+skip_setup = true
+gpu_addon = false
+apple_auth_compat = false
+trust_components = ["StaticTrustCache", "Cryptex1,SystemTrustCache"]
 
 [payload.adt]
 # Format 2: common ADT generator + [device_tree]; the format-1
@@ -306,7 +333,7 @@ kernel_args = [
 ]
 
 [os_overrides."macos-27.3-26C5035r"]
-remove = ["payload.root_policies"]
+remove = ["payload.root_policies", "payload.runtime"]
 
 [os_overrides."macos-27.3-26C5035r".payload.adt]
 chip_id = "6050"
