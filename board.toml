@@ -238,6 +238,13 @@ kernel_args = [
   # Capture process stacks into the log reserve on a userspace
   # stall/abort (UniXNU log-capture guide, iOS 27 native source path).
   "boot-ui-trace=1",
+  # Sheng ipados27 defaults ruyi omitted: AppleKeyStoreState was added
+  # as a component in storage9 but its enabling args were not, and
+  # lite=1 disables launchd jobs that only reach for network/iCloud/
+  # photos (no radios/accounts yet) so they do not respawn all boot.
+  "aks=1",
+  "aks-sls=3",
+  "lite=1",
   "smp=1",
   "disable-watchdogd=1",
 ]

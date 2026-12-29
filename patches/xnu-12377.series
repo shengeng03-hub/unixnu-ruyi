@@ -14,3 +14,5 @@ ruyi-entry-probe-cave.patch
 ruyi-source-storage.patch
 # Device patch: security.mac.lockdown_mode_state_public (storage8 launchd SIGABRT).
 ruyi-lockdown-mode-state-public.patch
+# Device patch: Darwin 26 posix_spawnattr conversion (storage9 kqworkloop daemon respawn loop).
+ruyi-psa-darwin26.patch
