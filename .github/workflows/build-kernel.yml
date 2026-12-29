@@ -115,7 +115,7 @@ jobs:
       - name: Build payload
         working-directory: UniXNU
         run: |
-          set -o pipefail; ./unixnu build payload -D ../device --uefi ../uefi-ruyi --trust-cache ../trustcache.bundle --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-payload.log
+          set -o pipefail; ./unixnu build payload -D ../device --init-data --uefi ../uefi-ruyi --trust-cache ../trustcache.bundle --os "${{ inputs.os }}" 2>&1 | tee ../logs/build-payload.log
 
       - name: Build firmware
         working-directory: UniXNU
