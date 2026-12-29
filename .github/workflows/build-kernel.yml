@@ -89,7 +89,7 @@ jobs:
         run: python3 device/scripts/fetch-storage-runtime.py --device device
       - name: Patch upstream clang flag
         run: grep -rl --include='*.py' -- '-Wno-unnecessary-virtual-specifier' UniXNU device | xargs sed -i '' 's/-Wno-unnecessary-virtual-specifier//g' || true
-- name: Cache init data
+      - name: Cache init data
         uses: actions/cache@v4
         with:
           path: |
