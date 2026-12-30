@@ -717,24 +717,41 @@ void *sheng_external_display_allocate(void) { return nullptr; }
 
 }  // extern "C"
 
-// --- storage12 legacy-display board probe stubs (C++ linkage) ---
-void native_hid_input_probe(void) {}
-void native_touch_probe(void) {}
-void sheng_cpufreq_probe(void) {}
-void sheng_thermal_probe(void) {}
-void sheng_thermal_level_probe(void) {}
-void sheng_board_clock_probe(void) {}
-void sheng_gpu_pool_probe(void) {}
-void sheng_gpu_power_probe(void) {}
-void sheng_wifi_probe(void) {}
-void sheng_bluetooth_probe(void) {}
-void sheng_usb_probe(void) {}
-void sheng_adsp_probe(void) {}
-void sheng_battery_probe(void) {}
-void sheng_audio_probe(void) {}
-void sheng_buttons_probe(void) {}
-void sheng_backlight_probe(void) {}
 
 extern "C" void ruyi_external_display_static_init_stub(void)
     __asm__("__GLOBAL__sub_I_ShengExternalDisplay.cpp");
 extern "C" void ruyi_external_display_static_init_stub(void) {}
+
+// storage12 legacy-display archive references sheng probe/platform
+// providers ruyi does not build (HID/touch/audio/wifi/... probes,
+// GPU trace, display standby, DPU vblank). Inert definitions so the
+// kernel links; LegacyDisplayProbe calls them unconditionally.
+extern "C" {
+int native_gpu_trace_enabled(void) { return 0; }
+void native_gpu_trace_record(unsigned int, unsigned int, const unsigned long long *, unsigned int) {}
+void native_hid_input_probe(void) {}
+void native_touch_probe(void) {}
+void sheng_adsp_probe(void) {}
+void sheng_audio_probe(void) {}
+void sheng_backlight_display(bool) {}
+void sheng_backlight_probe(void) {}
+void sheng_battery_probe(void) {}
+void sheng_bluetooth_probe(void) {}
+void sheng_board_clock_probe(void) {}
+void sheng_buttons_probe(void) {}
+void sheng_cpufreq_probe(void) {}
+int sheng_display_standby_mmio_ready(void) { return 0; }
+void sheng_display_standby_notify(bool) {}
+int sheng_display_standby_wait_awake(void) { return 0; }
+void sheng_dpu_vblank_arm(bool) {}
+unsigned long long sheng_dpu_vblank_last_abs(void) { return 0; }
+int sheng_dpu_vblank_register(void (*)(void *), void *) { return 0; }
+void sheng_gpu_note_display_wait(void) {}
+void sheng_gpu_pool_probe(void) {}
+void sheng_gpu_power_probe(void) {}
+void sheng_thermal_level_probe(void) {}
+void sheng_thermal_probe(void) {}
+void sheng_usb_probe(void) {}
+void sheng_wifi_probe(void) {}
+bool native_dpu_ubwc_companion_matches(unsigned long long, const void *, bool) { return false; }
+}
