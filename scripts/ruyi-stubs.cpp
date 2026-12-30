@@ -755,3 +755,17 @@ void sheng_usb_probe(void) {}
 void sheng_wifi_probe(void) {}
 bool native_dpu_ubwc_companion_matches(unsigned long long, const void *, bool) { return false; }
 }
+extern "C" {
+bool native_adreno_arm_display_watch(void *) { return false; }
+bool native_adreno_both_rings_fences(unsigned int *, unsigned int *, unsigned int *, unsigned int *) { return false; }
+void native_adreno_disarm_display_watch(void) {}
+bool native_adreno_fences(unsigned int *, unsigned int *) { return false; }
+bool native_adreno_fences_detail(void *) { return false; }
+void native_adreno_register_display_wake(void *) {}
+bool native_adreno_ring_done_lockfree(void *) { return false; }
+bool native_adreno_scanout_released(void) { return true; }
+bool native_adreno_surface_fence(void *, unsigned int *) { return false; }
+bool native_dpu_query_ubwc_surface(void *, void *) { return false; }
+bool native_dpu_retain_ubwc_companion(void *) { return false; }
+void native_dpu_set_scanout_slot(unsigned int, unsigned long long) {}
+}
