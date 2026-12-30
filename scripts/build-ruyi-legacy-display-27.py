@@ -464,6 +464,8 @@ run(['xcrun', 'ar', 'rcs', archive, late, OUT / 'original-bindings.o', OUT / 'or
 (OUT / 'build-report.json').write_text(json.dumps(dict(
     page_size=PAGE_SIZE, kernelcache_sha256=abi['kernelcache_sha256'],
     archive_sha256=sha(archive), bindings={n: hex(v) for n, v in bindings.items()},
+    source_sha256={str(Path(__file__).resolve().relative_to(ROOT)): sha(Path(__file__).resolve()),
+                   str(ABI_PATH.relative_to(ROOT)): sha(ABI_PATH)},
     virtual_entries=len(slots), owned_entries=owned, inherited_native_entries=native,
     original_bindings='fixed-collection-addresses', original_instructions_modified=False), indent=2) + '\n')
 print(f'Built the owned Legacy backend on the {BUILD} class: {len(owned)} owned, {len(native)} native, {len(bindings)} original bindings')
