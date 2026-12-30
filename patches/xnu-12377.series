@@ -16,3 +16,5 @@ ruyi-source-storage.patch
 ruyi-lockdown-mode-state-public.patch
 # Device patch: Darwin 26 posix_spawnattr conversion (storage9 kqworkloop daemon respawn loop).
 ruyi-psa-darwin26.patch
+# Device patch: IOUserClient2022 guard for graphics client probe (storage12 panic).
+ruyi-mobile-graphics-client-2022.patch
