@@ -22,7 +22,6 @@ int (*arm64_platform_idle_enter_hook)(int cpu_id, int no_local_timer,
                                       int (*migrate_local_timers)(void)) = nullptr;
 void (*arm64_platform_idle_resume_hook)(int cpu_id) = nullptr;
 
-volatile unsigned int native_legacy_panel_off = 0;
 volatile unsigned int native_external_display_active = 0;
 volatile unsigned int sheng_system_sleeping = 0;
 
@@ -108,13 +107,6 @@ int sheng_wifi_aspm_control(int, int) { return 0; }
 // cpufreq/display/dp control) -- same inert treatment. auth_ptr
 // references in the link log mark the function symbols; the rest are
 // stats variables (rings/snapshots sized generously, counts read 0).
-volatile unsigned int native_legacy_ring[64] = {};
-volatile unsigned int native_legacy_ring_cap = 0;
-volatile unsigned int native_legacy_ring_count = 0;
-volatile unsigned int native_legacy_snap[64] = {};
-volatile unsigned int native_legacy_snap_count = 0;
-volatile unsigned int native_legacy_vsync_count = 0;
-volatile unsigned int native_legacy_vsync_ring[64] = {};
 volatile unsigned int native_tftp_stats[8] = {};
 volatile unsigned int native_touch_detect = 0;
 volatile unsigned int native_touch_error = 0;
